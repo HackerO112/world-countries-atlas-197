@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+from pathlib import Path
 
 def format_num(val):
     if isinstance(val, (int, float)):
@@ -13,8 +14,8 @@ def format_list(val):
         return ", ".join(str(x) for x in val)
     return str(val) if val else "N/A"
 
-def generate_readme(countries, output_path="README.md"):
-    print(f"Generating README.md from {len(countries)} countries...")
+def generate_readme(countries, output_path="docs/COUNTRY_REFERENCE.md"):
+    print(f"Generating country reference from {len(countries)} countries...")
     
     # Calculate summary metrics
     total_pop = sum(c.get("population2026", 0) for c in countries)
@@ -64,7 +65,7 @@ def generate_readme(countries, output_path="README.md"):
     lines.append("A standard GitHub `README.md` is rendered statically by GitHub's markdown engine: it **cannot execute JavaScript**, **cannot write to `localStorage`**, and **cannot dynamically hide or re-render elements** upon user interaction.")
     lines.append("")
     lines.append("To deliver a seamless tracking experience without bloated dependencies or external servers, this repository provides a three-pillar architecture:")
-    lines.append("1. **`README.md` (This Document):** Beautiful, ultra-deep static documentation, quick-reference tables, continent breakdowns, and collapsible profile dossiers for all 197 countries.")
+    lines.append("1. **`docs/COUNTRY_REFERENCE.md` (the full reference):** Beautiful, ultra-deep static documentation, quick-reference tables, continent breakdowns, and collapsible profile dossiers for all 197 countries.")
     lines.append("2. **`countries.json`:** A clean, syntactically validated dataset containing comprehensive structured data (37+ primary dimensions) for all 197 countries.")
     lines.append("3. **`index.html`:** A zero-build, standalone GitHub Pages single-page application (SPA). It loads `countries.json`, displays rich country cards with flags and maps, maintains reading status in browser `localStorage`, and **defaults to showing ONLY unread countries** with smooth micro-animations, instant card removals, real-time search, filters, random discovery, and JSON export/import.")
     lines.append("")
@@ -395,7 +396,9 @@ def generate_readme(countries, output_path="README.md"):
     lines.append("")
 
     readme_content = "\n".join(lines)
-    with open(output_path, "w", encoding="utf-8") as f:
+    out = Path(output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
         f.write(readme_content)
     print(f"Successfully wrote {len(lines)} lines to {output_path} ({len(readme_content):,} bytes).")
 

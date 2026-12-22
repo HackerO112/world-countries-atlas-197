@@ -16,7 +16,7 @@ CONTINENT_FILES = [
     ("data/oceania.json", "Oceania", 14)
 ]
 
-def compile_all(output_json="countries.json", output_readme="README.md"):
+def compile_all(output_json="countries.json", output_readme="docs/COUNTRY_REFERENCE.md"):
     print("--- Starting Master Atlas Compilation ---")
     all_countries = []
     seen_ids = set()
