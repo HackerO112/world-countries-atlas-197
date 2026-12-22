@@ -1090,6 +1090,16 @@
       color: var(--text);
       transform: rotate(90deg);
     }
+    .drawer-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .drawer-link-btn:hover {
+      transform: none;
+      color: var(--primary);
+      border-color: var(--border-accent);
+    }
 
     .drawer-tab-row {
       display: flex;
@@ -1674,9 +1684,14 @@
             <div class="drawer-subheading" id="drawerOfficialName">Official Name</div>
           </div>
         </div>
-        <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close dossier">
-          <svg class="icon"><use href="#icon-x"/></svg>
-        </button>
+        <div class="drawer-header-actions">
+          <button class="drawer-close-btn drawer-link-btn" id="drawerShareBtn" aria-label="Copy link to this country" title="Copy shareable link">
+            <svg class="icon"><use href="#icon-link"/></svg>
+          </button>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close dossier">
+            <svg class="icon"><use href="#icon-x"/></svg>
+          </button>
+        </div>
       </div>
 
       <!-- Category Tabs -->
@@ -1743,7 +1758,6 @@
       let currentLayout = 'coverflow'; // 'coverflow' (default) | 'grid' | 'table'
       let activeDrawerCountry = null;
       let activeDrawerTab = 'overview';
-      let lastToggledId = null;
 
       // Cover Flow state
       let cfActiveIndex = 0;
@@ -1791,6 +1805,7 @@
       const themeSvg = document.getElementById('themeSvg');
       const dossierDrawer = document.getElementById('dossierDrawer');
       const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+      const drawerShareBtn = document.getElementById('drawerShareBtn');
       const drawerBody = document.getElementById('drawerBody');
       const toastBox = document.getElementById('toastBox');
       const confettiCanvas = document.getElementById('confettiCanvas');
@@ -1844,6 +1859,7 @@
           updateGlobalMetrics();
           updateFilterCounters();
           renderView();
+          openCountryFromHash();
         } catch (err) {
           coverflowSection.style.display = 'none';
           countriesContainer.style.display = 'block';
@@ -2142,22 +2158,7 @@
       // Cover Flow Hero Actions
       cfMarkBtn.addEventListener('click', () => {
         if (!cfCountries[cfActiveIndex]) return;
-        const c = cfCountries[cfActiveIndex];
-        toggleCountryExplored(c.id);
-
-        if (currentView === 'unread') {
-          // Re-render and advance
-          setTimeout(() => {
-            renderView();
-          }, 150);
-        } else {
-          updateCoverFlowHero();
-          const card = document.getElementById(`cf-card-${cfActiveIndex}`);
-          if (card) {
-            if (readSet.has(c.id)) card.classList.add('is-read');
-            else card.classList.remove('is-read');
-          }
-        }
+        toggleCountryExplored(cfCountries[cfActiveIndex].id);
       });
 
       cfDossierBtn.addEventListener('click', () => {
@@ -2368,7 +2369,6 @@
         if (!country) return;
 
         const isCurrentlyRead = readSet.has(id);
-        lastToggledId = id;
 
         if (isCurrentlyRead) {
           readSet.delete(id);
@@ -2387,7 +2387,7 @@
             triggerConfetti();
           }
 
-          showToast(`Explored ${country.name}`, true);
+          showToast(`Explored ${country.name}`, true, id);
 
           if (currentView === 'unread') {
             const el = document.getElementById(`card-${id}`) || document.getElementById(`row-${id}`);
@@ -2403,6 +2403,26 @@
         }
       }
 
+      // Deep links: #country=<id> opens that dossier directly.
+      function countryLink(id) {
+        return `${location.origin}${location.pathname}#country=${encodeURIComponent(id)}`;
+      }
+
+      function syncCountryHash(id) {
+        try {
+          history.replaceState(null, '', id ? `#country=${encodeURIComponent(id)}` : `${location.pathname}${location.search}`);
+        } catch (e) { /* file:// in some browsers */ }
+      }
+
+      function openCountryFromHash() {
+        const match = /^#country=([\w-]+)$/.exec(location.hash || '');
+        if (!match) return;
+        const id = decodeURIComponent(match[1]);
+        if (allCountries.some(c => c.id === id)) openDossierDrawer(id);
+      }
+
+      window.addEventListener('hashchange', openCountryFromHash);
+
       // Drawer Open & Content
       function openDossierDrawer(id) {
         const c = allCountries.find(x => x.id === id);
@@ -2417,15 +2437,28 @@
 
         renderDrawerTabContent();
         dossierDrawer.classList.add('open');
+        syncCountryHash(c.id);
       }
 
       function closeDossierDrawer() {
         dossierDrawer.classList.remove('open');
+        syncCountryHash('');
       }
 
       drawerCloseBtn.addEventListener('click', closeDossierDrawer);
       dossierDrawer.addEventListener('click', (e) => {
         if (e.target === dossierDrawer) closeDossierDrawer();
+      });
+
+      drawerShareBtn.addEventListener('click', async () => {
+        if (!activeDrawerCountry) return;
+        const url = countryLink(activeDrawerCountry.id);
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast(`Link copied for ${activeDrawerCountry.name}`);
+        } catch (e) {
+          window.prompt('Copy this link:', url);
+        }
       });
 
       document.querySelectorAll('.dtab').forEach(tab => {
@@ -2718,24 +2751,24 @@
       }
 
       // Toast Notifications
-      function showToast(message, showUndo = false) {
+      function showToast(message, showUndo = false, undoId = null) {
         const toast = document.createElement('div');
         toast.className = 'toast-pill';
         toast.innerHTML = `
           <svg class="icon icon-sm" style="color:var(--primary);"><use href="#icon-globe"/></svg>
           <span>${message}</span>
-          ${showUndo ? `<button class="btn-undo-pill" id="toastUndoBtn">Undo</button>` : ''}
+          ${showUndo && undoId ? `<button class="btn-undo-pill" id="toastUndoBtn">Undo</button>` : ''}
         `;
         toastBox.appendChild(toast);
 
-        if (showUndo) {
+        if (showUndo && undoId) {
           toast.querySelector('#toastUndoBtn').addEventListener('click', () => {
-            if (lastToggledId) {
-              readSet.delete(lastToggledId);
+            if (readSet.has(undoId)) {
+              readSet.delete(undoId);
               saveReadState();
               renderView();
-              toast.remove();
             }
+            toast.remove();
           });
         }
 
@@ -2850,11 +2883,6 @@
             if (cfCountries[cfActiveIndex]) {
               e.preventDefault();
               toggleCountryExplored(cfCountries[cfActiveIndex].id);
-              if (currentView === 'unread') {
-                setTimeout(() => renderView(), 120);
-              } else {
-                updateCoverFlowHero();
-              }
             }
           }
         }

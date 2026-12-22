@@ -4,8 +4,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.abspath("."))
-from scripts.model import normalize_country
 from scripts.build_readme import generate_readme
+from scripts.model import normalize_country
 
 CONTINENT_FILES = [
     ("data/africa.json", "Africa", 54),
@@ -20,6 +20,7 @@ def compile_all(output_json="countries.json", output_readme="README.md"):
     print("--- Starting Master Atlas Compilation ---")
     all_countries = []
     seen_ids = set()
+    duplicate_ids = set()
     missing_files = []
 
     for path, continent, expected_count in CONTINENT_FILES:
@@ -38,7 +39,7 @@ def compile_all(output_json="countries.json", output_readme="README.md"):
         for c in data:
             cid = c.get("id")
             if cid in seen_ids:
-                print(f"WARNING: Duplicate country id: {cid}")
+                duplicate_ids.add(cid)
             seen_ids.add(cid)
             norm_c = normalize_country(c)
             all_countries.append(norm_c)
@@ -47,6 +48,10 @@ def compile_all(output_json="countries.json", output_readme="README.md"):
         print("\nCannot finalize yet. Missing files:")
         for path, cont, exp in missing_files:
             print(f"  - {path} ({cont}, expected {exp})")
+        return False
+
+    if duplicate_ids:
+        print("ERROR: Duplicate country ids: " + ", ".join(sorted(str(cid) for cid in duplicate_ids)))
         return False
 
     total = len(all_countries)
