@@ -22,7 +22,7 @@
 - **Detailed dossiers** — open any country for identity, geography, government, history, society, economy, culture, symbols and sources.
 - **Random discovery** — jump to a random unread country with one click.
 - **Export and import** — back up or move your reading data as JSON.
-- **Zero-build web app** — one `index.html` file loads `countries.json`; no server, framework or database is needed.
+- **Zero-build web app** — serve the project directory on any static host. Keep `index.html`, `atlas.css`, `countries.json`, `flags.json` and `shapes.json` together.
 - **Open dataset** — `countries.json` contains structured data with **37+ fields** for every country.
 
 ## 🗂️ Repository structure
@@ -95,3 +95,12 @@ python3 scripts/verify_all.py
 ## 📄 License
 
 Open source under the **MIT License**. See the [license section](docs/COUNTRY_REFERENCE.md#-sources-methodology--license). Use, fork, adapt and share the atlas and dataset.
+
+
+## Cover Flow controls and artwork
+
+Swipe or drag the cards, tap a neighboring card, or use the arrow keys. Home and End jump to the ends of the list. Enter opens the profile, Space toggles reading progress, and / focuses search. Use the menu for reading filters, sort order and backups.
+
+The 197 simplified country outlines in `shapes.json` are derived from [Natural Earth via geo-countries](https://github.com/datasets/geo-countries) (PDDL). Each outline is scaled independently for recognition. These illustrations are approximate, omit some small islands and follow the source's boundary conventions. They are unsuitable for comparing size or determining legal borders.
+
+The WebP images in `flags.json` are converted from [flag-icons](https://github.com/lipis/flag-icons) under the [MIT license](FLAG-LICENSE).

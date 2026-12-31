@@ -6,10 +6,7 @@
   <title>The World Countries Atlas 197 — 3D Cover Flow & Cartography Directory</title>
   <meta name="description" content="Next-generation production-grade global atlas and stateful sovereign country tracker covering all 197 canonical entities with 3D Cover Flow navigation.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2322d3ee%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%2210%22/><path d=%22M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20%22/><path d=%22M2 12h20%22/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg: #080a11;
@@ -610,70 +607,6 @@
       justify-content: center;
     }
 
-    .cf-card {
-      position: absolute;
-      width: 290px;
-      height: 215px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      overflow: hidden;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease, filter 0.38s ease, border-color 0.3s ease;
-      transform-origin: center center;
-      -webkit-box-reflect: below 6px linear-gradient(transparent 65%, rgba(0, 0, 0, 0.32));
-    }
-    .cf-card-banner {
-      width: 100%;
-      height: 155px;
-      position: relative;
-      background: #05070d;
-      overflow: hidden;
-    }
-    .cf-card-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .cf-card-caption {
-      padding: 0.6rem 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-elevated);
-      height: 60px;
-    }
-    .cf-card-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cf-card-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.15rem 0.4rem;
-      border-radius: var(--radius-xs);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--primary);
-    }
-
-    .cf-card.active-center {
-      border-color: var(--primary);
-      box-shadow: 0 25px 60px -10px rgba(34, 211, 238, 0.38), 0 0 28px var(--primary-glow);
-      filter: none !important;
-    }
-    .cf-card.is-read {
-      border-left: 5px solid var(--accent);
-    }
-
     /* Cover Flow Chevron Controls */
     .cf-nav-arrow {
       position: absolute;
@@ -1253,6 +1186,7 @@
       .drawer-stage { max-width: 100%; }
     }
   </style>
+  <link rel="stylesheet" href="atlas.css">
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
@@ -1417,7 +1351,7 @@
     <header class="site-header">
       <div class="brand-group">
         <div class="brand-badge">
-          <svg class="icon icon-lg"><use href="#icon-globe"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-lg"><use href="#icon-globe"/></svg>
         </div>
         <div class="brand-meta">
           <div class="brand-heading">
@@ -1428,7 +1362,7 @@
       </div>
 
       <!-- Live Circular HUD Metronome -->
-      <div class="header-tracker" title="Global exploration meter">
+      <div class="header-tracker" role="button" tabindex="0" title="Global exploration meter">
         <svg class="gauge-svg" viewBox="0 0 36 36">
           <path class="gauge-track" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
           <path class="gauge-fill" id="radialProgressFill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
@@ -1442,29 +1376,29 @@
       <!-- Quick Action Controls -->
       <div class="header-actions">
         <button class="btn btn-primary" id="btnSurprise" title="Discover a random unread country (Press R)">
-          <svg class="icon"><use href="#icon-sparkles"/></svg>
-          <span>Surprise Me</span>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-sparkles"/></svg>
+          <span>Shuffle</span>
           <span class="kbd-chip">R</span>
         </button>
         <button class="btn btn-subtle" id="btnExport" title="Export progress JSON">
-          <svg class="icon"><use href="#icon-download"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-download"/></svg>
           <span>Export</span>
         </button>
         <button class="btn btn-subtle" id="btnImport" title="Import progress JSON">
-          <svg class="icon"><use href="#icon-upload"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-upload"/></svg>
           <span>Import</span>
         </button>
         <input type="file" id="fileInput" accept=".json" style="display:none;">
         <button class="btn btn-danger-subtle" id="btnReset" title="Reset all progress">
-          <svg class="icon"><use href="#icon-rotate"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-rotate"/></svg>
           <span>Reset</span>
         </button>
         <a href="https://github.com/HackerO112/world-countries-atlas-197" target="_blank" rel="noopener noreferrer" class="btn" title="View Source on GitHub">
-          <svg class="icon"><use href="#icon-github"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-github"/></svg>
           <span>GitHub</span>
         </a>
         <button class="btn" id="btnThemeToggle" title="Toggle Light/Dark Theme">
-          <svg class="icon" id="themeSvg"><use href="#icon-sun"/></svg>
+          <svg viewBox="0 0 24 24" class="icon" id="themeSvg"><use href="#icon-sun"/></svg>
         </button>
       </div>
     </header>
@@ -1475,7 +1409,7 @@
         <div class="metric-top-row">
           <div class="metric-title">Nations Explored</div>
           <div class="metric-icon-box">
-            <svg class="icon"><use href="#icon-globe"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-globe"/></svg>
           </div>
         </div>
         <div class="metric-value" id="statExploredCount">0 <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ 197</span></div>
@@ -1486,7 +1420,7 @@
         <div class="metric-top-row">
           <div class="metric-title">Humanity Covered</div>
           <div class="metric-icon-box">
-            <svg class="icon"><use href="#icon-users"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-users"/></svg>
           </div>
         </div>
         <div class="metric-value" id="statPopExplored">0.0B <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ ~8.13B</span></div>
@@ -1497,7 +1431,7 @@
         <div class="metric-top-row">
           <div class="metric-title">Landmass Mapped</div>
           <div class="metric-icon-box">
-            <svg class="icon"><use href="#icon-maximize"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-maximize"/></svg>
           </div>
         </div>
         <div class="metric-value" id="statAreaExplored">0M <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ 134.2M km²</span></div>
@@ -1508,7 +1442,7 @@
         <div class="metric-top-row">
           <div class="metric-title">Continental Hubs</div>
           <div class="metric-icon-box">
-            <svg class="icon"><use href="#icon-compass"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-compass"/></svg>
           </div>
         </div>
         <div class="metric-value" id="statContinentsCompleted">0 <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ 6</span></div>
@@ -1521,18 +1455,18 @@
       <div class="bar-row-top">
         <!-- Segmented Queue Controls -->
         <div class="segmented-control" role="tablist">
-          <button class="segment-btn active" data-view="unread" role="tab" id="tabUnread">
-            <svg class="icon icon-sm"><use href="#icon-book-open"/></svg>
+          <button class="segment-btn" data-view="unread" role="tab" id="tabUnread">
+            <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-book-open"/></svg>
             <span>Unread Queue</span>
             <span class="segment-count" id="countUnreadBadge">197</span>
           </button>
           <button class="segment-btn" data-view="read" role="tab" id="tabRead">
-            <svg class="icon icon-sm"><use href="#icon-check-circle"/></svg>
+            <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-check-circle"/></svg>
             <span>Explored Nations</span>
             <span class="segment-count" id="countReadBadge">0</span>
           </button>
-          <button class="segment-btn" data-view="all" role="tab" id="tabAll">
-            <svg class="icon icon-sm"><use href="#icon-globe"/></svg>
+          <button class="segment-btn active" data-view="all" role="tab" id="tabAll">
+            <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-globe"/></svg>
             <span>Complete Atlas</span>
             <span class="segment-count">197</span>
           </button>
@@ -1541,20 +1475,20 @@
         <!-- 3-Way Layout Controls: Cover Flow / Grid / Table -->
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <button class="btn btn-accent" id="btnMarkAllVisible" style="font-size:0.78rem;">
-            <svg class="icon icon-sm"><use href="#icon-check-circle"/></svg>
+            <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-check-circle"/></svg>
             <span>Mark Visible as Read</span>
           </button>
           <div class="view-toggles">
             <button class="view-btn active" data-layout="coverflow" title="3D Cover Flow Carousel">
-              <svg class="icon icon-sm"><use href="#icon-coverflow"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-coverflow"/></svg>
               <span>Cover Flow</span>
             </button>
             <button class="view-btn" data-layout="grid" title="Visual Cards Grid">
-              <svg class="icon icon-sm"><use href="#icon-grid"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-grid"/></svg>
               <span>Grid</span>
             </button>
             <button class="view-btn" data-layout="table" title="Dense Table Matrix">
-              <svg class="icon icon-sm"><use href="#icon-table"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-table"/></svg>
               <span>Table</span>
             </button>
           </div>
@@ -1565,11 +1499,11 @@
       <div class="bar-row-filters">
         <div class="search-container">
           <span class="search-icon-pos">
-            <svg class="icon"><use href="#icon-search"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-search"/></svg>
           </span>
           <input type="text" id="searchInput" class="search-input-field" placeholder="Search by name, capital, demonym, ISO, language... (Press '/' to search)">
           <button class="search-clear-trigger" id="searchClearBtn">
-            <svg class="icon icon-sm"><use href="#icon-x"/></svg>
+            <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-x"/></svg>
           </button>
         </div>
 
@@ -1586,7 +1520,7 @@
       <!-- Continental Chips -->
       <div class="continent-chips-tray" id="continentPillsWrap">
         <button class="chip active" data-continent="all">
-          <span>All Regions</span> <span class="chip-count" id="pillCountAll">197</span>
+          <span>World</span> <span class="chip-count" id="pillCountAll">197</span>
         </button>
         <button class="chip" data-continent="Africa">
           <span>Africa</span> <span class="chip-count" id="pillCountAfrica">54</span>
@@ -1615,7 +1549,7 @@
     <section class="coverflow-section" id="coverflowSection">
       <div class="coverflow-top-bar">
         <div class="cf-stage-label">
-          <svg class="icon"><use href="#icon-coverflow"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-coverflow"/></svg>
           <span>3D Cover Flow Navigator</span>
         </div>
         <div style="font-size:0.75rem; color:var(--text-muted);">
@@ -1625,13 +1559,13 @@
 
       <div class="coverflow-viewport" id="cfViewport">
         <button class="cf-nav-arrow left" id="cfPrevBtn" aria-label="Previous Country">
-          <svg class="icon"><use href="#icon-chevron-left"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-chevron-left"/></svg>
         </button>
         <div class="coverflow-track" id="cfTrack">
           <!-- 3D Cards Injected Dynamically -->
         </div>
         <button class="cf-nav-arrow right" id="cfNextBtn" aria-label="Next Country">
-          <svg class="icon"><use href="#icon-chevron-right"/></svg>
+          <svg viewBox="0 0 24 24" class="icon"><use href="#icon-chevron-right"/></svg>
         </button>
       </div>
 
@@ -1639,17 +1573,17 @@
       <div class="cf-hero-deck" id="cfHeroDeck">
         <div class="cf-hero-lead">
           <div class="cf-hero-titles">
-            <div class="cf-hero-name" id="cfHeroName">Country Name</div>
+            <div role="status" class="cf-hero-name" id="cfHeroName">Country Name</div>
             <div class="cf-hero-sub" id="cfHeroSub">Official Title • Subregion</div>
           </div>
           <div class="cf-hero-actions">
             <button class="btn btn-accent btn-cf-action" id="cfMarkBtn">
-              <svg class="icon icon-sm"><use href="#icon-check-circle"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-check-circle"/></svg>
               <span id="cfMarkText">Mark as Explored</span>
             </button>
             <button class="btn btn-subtle" id="cfDossierBtn" title="Inspect deep dossier">
-              <svg class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
-              <span>Dossier</span>
+              <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
+              <span>Explore country</span>
             </button>
           </div>
         </div>
@@ -1673,7 +1607,7 @@
   </div>
 
   <!-- Slide-Over Dossier Drawer -->
-  <div class="drawer-overlay" id="dossierDrawer" role="dialog" aria-modal="true">
+  <div inert aria-labelledby="drawerCountryName" class="drawer-overlay" id="dossierDrawer" role="dialog" aria-modal="true">
     <div class="drawer-stage">
       <!-- Header -->
       <div class="drawer-top-banner">
@@ -1686,10 +1620,10 @@
         </div>
         <div class="drawer-header-actions">
           <button class="drawer-close-btn drawer-link-btn" id="drawerShareBtn" aria-label="Copy link to this country" title="Copy shareable link">
-            <svg class="icon"><use href="#icon-link"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-link"/></svg>
           </button>
           <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close dossier">
-            <svg class="icon"><use href="#icon-x"/></svg>
+            <svg viewBox="0 0 24 24" class="icon"><use href="#icon-x"/></svg>
           </button>
         </div>
       </div>
@@ -1697,39 +1631,39 @@
       <!-- Category Tabs -->
       <div class="drawer-tab-row" role="tablist">
         <button class="dtab active" data-dtab="overview">
-          <svg class="icon icon-sm"><use href="#icon-shield"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-shield"/></svg>
           <span>Overview</span>
         </button>
         <button class="dtab" data-dtab="geography">
-          <svg class="icon icon-sm"><use href="#icon-compass"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-compass"/></svg>
           <span>Geography</span>
         </button>
         <button class="dtab" data-dtab="politics">
-          <svg class="icon icon-sm"><use href="#icon-scale"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-scale"/></svg>
           <span>Politics (2026)</span>
         </button>
         <button class="dtab" data-dtab="history">
-          <svg class="icon icon-sm"><use href="#icon-history"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-history"/></svg>
           <span>History</span>
         </button>
         <button class="dtab" data-dtab="society">
-          <svg class="icon icon-sm"><use href="#icon-users"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-users"/></svg>
           <span>Society</span>
         </button>
         <button class="dtab" data-dtab="economy">
-          <svg class="icon icon-sm"><use href="#icon-chart"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-chart"/></svg>
           <span>Economy</span>
         </button>
         <button class="dtab" data-dtab="culture">
-          <svg class="icon icon-sm"><use href="#icon-palette"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-palette"/></svg>
           <span>Culture</span>
         </button>
         <button class="dtab" data-dtab="symbols">
-          <svg class="icon icon-sm"><use href="#icon-map-pin"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-map-pin"/></svg>
           <span>Symbols</span>
         </button>
         <button class="dtab" data-dtab="sources">
-          <svg class="icon icon-sm"><use href="#icon-link"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-link"/></svg>
           <span>Sources</span>
         </button>
       </div>
@@ -1749,9 +1683,9 @@
       'use strict';
 
       const STORAGE_KEY = 'worldCountersAtlas_read_v1';
-      let allCountries = [];
+      let allCountries = [], flags = {}, shapes = {};
       let readSet = new Set();
-      let currentView = 'unread'; // 'unread' | 'read' | 'all'
+      let currentView = 'all'; // 'unread' | 'read' | 'all'
       let selectedContinent = 'all';
       let searchQuery = '';
       let currentSort = 'name-asc';
@@ -1854,7 +1788,8 @@
         try {
           const res = await fetch('./countries.json');
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          allCountries = await res.json();
+          [allCountries,flags,shapes] = await Promise.all([res.json(), ...['flags','shapes'].map(key=>fetch('./'+key+'.json').then(r=>r.json()).catch(()=>({})))]);
+          if(!searchQuery && selectedContinent==='all') cfActiveIndex = getVisibleCountries().findIndex(c=>c.iso2==='JP');
           loadReadState();
           updateGlobalMetrics();
           updateFilterCounters();
@@ -1865,7 +1800,7 @@
           countriesContainer.style.display = 'block';
           countriesContainer.innerHTML = `
             <div style="text-align:center; padding:4rem 1.5rem; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius-lg); max-width:600px; margin:2rem auto;">
-              <svg class="icon icon-lg" style="color:var(--danger); margin-bottom:1rem;"><use href="#icon-rotate"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-lg" style="color:var(--danger); margin-bottom:1rem;"><use href="#icon-rotate"/></svg>
               <h3 style="font-family:var(--font-display); font-size:1.3rem; margin-bottom:0.5rem;">Unable to load dataset</h3>
               <p style="color:var(--text-secondary); font-size:0.88rem;">${err.message}. If launching locally via file://, run: <code>python3 -m http.server 8000</code> or deploy to GitHub Pages.</p>
             </div>
@@ -1968,13 +1903,19 @@
           if (searchQuery) {
             const q = searchQuery.toLowerCase();
             const searchable = [
-              c.name, c.officialName, c.nativeName, c.capital, c.demonym,
+              c.name, c.officialName, c.nativeName, c.capital, c.demonym, c.continent, c.subregion,
               c.iso2, c.iso3, ...(c.languages || [])
             ].join(' ').toLowerCase();
             if (!searchable.includes(q)) return false;
           }
           return true;
         }).sort((a, b) => {
+          if(searchQuery){
+            const q=searchQuery.toLowerCase();
+            const exact=c=>[c.name,c.iso2,c.iso3,c.capital].some(v=>v?.toLowerCase()===q);
+            const priority=Number(exact(b))-Number(exact(a));
+            if(priority)return priority;
+          }
           if (currentSort === 'name-asc') return a.name.localeCompare(b.name);
           if (currentSort === 'name-desc') return b.name.localeCompare(a.name);
           if (currentSort === 'pop-desc') return (b.population2026 || 0) - (a.population2026 || 0);
@@ -1987,6 +1928,8 @@
 
       // Render Active View
       function renderView() {
+        pick('#modeReset').hidden = currentView==='all';
+        pick('#modeReset').textContent = (currentView==='read'?'Explored':'Unread')+' only  ×';
         const visible = getVisibleCountries();
         cfCountries = visible;
 
@@ -1995,9 +1938,9 @@
           countriesContainer.style.display = 'block';
           countriesContainer.innerHTML = `
             <div style="text-align:center; padding:4.5rem 1.5rem; background:var(--surface); border:1px dashed var(--border); border-radius:var(--radius-lg); max-width:600px; margin:2rem auto;">
-              <svg class="icon icon-lg" style="color:var(--primary); margin-bottom:1rem;"><use href="#icon-${currentView === 'unread' ? 'check-circle' : 'search'}"/></svg>
+              <svg viewBox="0 0 24 24" class="icon icon-lg" style="color:var(--primary); margin-bottom:1rem;"><use href="#icon-${currentView === 'unread' ? 'check-circle' : 'search'}"/></svg>
               <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:700; margin-bottom:0.5rem;">
-                ${currentView === 'unread' ? 'Unread Queue Cleared' : 'No Entities Found'}
+                ${currentView === 'unread' ? 'Unread Queue Cleared' : 'No countries found'}
               </h3>
               <p style="color:var(--text-secondary); font-size:0.88rem; line-height:1.5;">
                 ${currentView === 'unread' 
@@ -2027,121 +1970,92 @@
       // ==============================================================
       // 3D COVER FLOW IMPLEMENTATION
       // ==============================================================
+      const menu = document.createElement('dialog');
+      menu.className = 'tools';
+      menu.innerHTML = '<div class="toolhead"><h2>Your atlas</h2><button class="btn" aria-label="Close menu">✕</button></div>';
+      document.body.append(menu);
+      const pick = sel => document.querySelector(sel);
+      menu.querySelector('button').onclick = () => menu.close();
+      menu.onclick = e => { if(e.target === menu) menu.close(); };
+      pick('.command-bar').insertAdjacentHTML('afterend','<button id="modeReset" hidden title="Show all countries"></button>');
+      pick('#modeReset').onclick=()=>pick('#tabAll').click();
+      menu.append(pick('.metric-grid'),pick('.segmented-control'),sortSelect,btnMarkAllVisible,btnExport,btnImport,btnReset,pick('.header-actions a'));
+      pick('.site-header').insertBefore(pick('.search-container'),pick('.header-tracker'));
+      pick('.command-bar').append(pick('.view-toggles'));
+      pick('.header-actions').insertAdjacentHTML('beforeend','<button id="more" class="btn" aria-label="Progress, filters and settings">☰</button>');
+      pick('#more').onclick = () => menu.showModal();
+      pick('.header-tracker').onkeydown=e=>{
+        if(['Enter',' '].includes(e.key)){e.preventDefault();menu.showModal()}
+      };
+      pick('.header-tracker').onclick = () => menu.showModal();
+      menu.querySelectorAll('.segment-btn').forEach(el => el.onclick = () => {if(menu.open)menu.close()});
+      sortSelect.onchange = () => menu.close();
+      cfHeroName.setAttribute('aria-live','polite');
+      cfScrubber.setAttribute('aria-label','Country position');
+      searchInput.placeholder = 'Search countries, capitals…';
+      searchInput.setAttribute('aria-label','Search countries');
+      searchClearBtn.setAttribute('aria-label','Clear search');
+      sortSelect.setAttribute('aria-label','Sort countries');
+      const palette = ['#8eead5','#ffbf87','#b8b2ff','#9bd5ff','#ffaba4','#e3e999'];
       function renderCoverFlow() {
-        if (cfCountries.length === 0) return;
-        if (cfActiveIndex >= cfCountries.length) cfActiveIndex = cfCountries.length - 1;
-        if (cfActiveIndex < 0) cfActiveIndex = 0;
-
-        cfScrubber.max = cfCountries.length - 1;
-        cfScrubber.value = cfActiveIndex;
-        cfCounter.textContent = `${cfActiveIndex + 1} / ${cfCountries.length}`;
-
-        cfTrack.innerHTML = cfCountries.map((c, i) => {
-          const isRead = readSet.has(c.id);
-          const flagSrc = c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
-
-          return `
-            <div class="cf-card ${isRead ? 'is-read' : ''}" data-index="${i}" id="cf-card-${i}">
-              <div class="cf-card-banner">
-                <img src="${flagSrc}" alt="${c.name}" loading="lazy" onerror="this.src='https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png'">
-              </div>
-              <div class="cf-card-caption">
-                <div class="cf-card-name">${c.name}</div>
-                <div class="cf-card-tag">${c.iso3 || ''}</div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        // Card Click Listener
-        cfTrack.querySelectorAll('.cf-card').forEach(card => {
-          card.addEventListener('click', () => {
-            const idx = parseInt(card.dataset.index, 10);
-            if (idx === cfActiveIndex) {
-              openDossierDrawer(cfCountries[idx].id);
-            } else {
-              setCoverFlowIndex(idx);
-            }
-          });
-        });
-
+        cfActiveIndex = Math.max(0,Math.min(cfActiveIndex,cfCountries.length-1));
+        cfScrubber.max = cfCountries.length-1;
+        cfTrack.replaceChildren();
+        cfTrack.setAttribute('aria-hidden','true');
         updateCoverFlowTransforms();
         updateCoverFlowHero();
       }
 
+      // Keep only the visible fan mounted. Reuse its nodes during navigation.
       function updateCoverFlowTransforms() {
-        const cards = cfTrack.querySelectorAll('.cf-card');
-        const count = cfCountries.length;
-
-        cards.forEach((card, i) => {
-          const offset = i - cfActiveIndex;
-          const absOffset = Math.abs(offset);
-
-          if (absOffset > 7) {
-            card.style.display = 'none';
-            card.classList.remove('active-center');
-          } else {
-            card.style.display = 'block';
-            const sign = Math.sign(offset);
-            const translateX = offset === 0 ? 0 : (offset * 165) + (sign * 65);
-            const translateZ = offset === 0 ? 120 : -140 - (absOffset * 22);
-            const rotateY = offset === 0 ? 0 : -sign * 46;
-            const opacity = offset === 0 ? 1 : Math.max(0.18, 0.72 - (absOffset * 0.12));
-            const zIndex = 100 - absOffset;
-            const brightness = offset === 0 ? 1 : Math.max(0.35, 0.65 - (absOffset * 0.08));
-
-            card.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg)`;
-            card.style.opacity = opacity;
-            card.style.zIndex = zIndex;
-            card.style.filter = `brightness(${brightness})`;
-
-            if (offset === 0) {
-              card.classList.add('active-center');
-            } else {
-              card.classList.remove('active-center');
-            }
+        const n = cfCountries.length;
+        if(!n)return;
+        const radius = matchMedia('(max-width:650px)').matches ? 2 : 4;
+        const slots = new Map();
+        for(let d=-Math.min(radius,Math.floor((n-1)/2)); d<=Math.min(radius,Math.floor(n/2)); d++){
+          slots.set((cfActiveIndex+d+n)%n,d);
+        }
+        for(const card of [...cfTrack.children]){
+          if(!slots.has(+card.dataset.index)) card.remove();
+        }
+        for(const [i,d] of slots){
+          const c = cfCountries[i], a = Math.abs(d);
+          let card = cfTrack.querySelector('[data-index="'+i+'"]');
+          if(!card){
+            card = document.createElement('div');
+            card.dataset.index = i;
+            card.className = 'plate';
+            card.style.setProperty('--ink',palette[(i+2)%palette.length]);
+            card.innerHTML = `
+              <div class="stamp"><img draggable="false" alt="" src="${flags[c.iso2] || c.flagImage}"><span>${c.iso3} &nbsp; / &nbsp; ${readSet.has(c.id)?'✓':'№ '+String(i+1).padStart(3,'0')}</span></div>
+              <svg viewBox="0 0 280 220" aria-hidden="true"><path d="${shapes[c.iso2]||''}"/></svg>
+              <div class="plateTitle" style="font-size:${c.name.length>19?7:c.name.length>12?9:12}cqw">${c.name}</div>
+              <div class="zone">${c.subregion || c.continent}</div>`;
+            card.onclick = () => i===cfActiveIndex ? openDossierDrawer(c.id) : setCoverFlowIndex(i);
+            cfTrack.append(card);
           }
-        });
+          const offset = Math.sign(d)*((radius===2?81:87)+(a-1)*47);
+          card.style.transform = `translateX(${offset}%) perspective(900px) rotateY(${-Math.sign(d)*42}deg) scale(${a?0.92-a*.065:1})`;
+          card.style.zIndex = 10-a;
+          card.style.filter = 'brightness('+Math.max(.32,1-a*.19)+')';
+        }
       }
-
-      function updateCoverFlowHero() {
-        if (cfCountries.length === 0 || !cfCountries[cfActiveIndex]) return;
+      window.addEventListener('resize',()=>{if(currentLayout==='coverflow' && cfCountries.length) updateCoverFlowTransforms()});
+      function updateCoverFlowHero(){
         const c = cfCountries[cfActiveIndex];
-        const isRead = readSet.has(c.id);
-
-        cfHeroName.innerHTML = `${c.name} <span class="card-iso-tag">${c.iso3 || ''}</span>`;
-        cfHeroSub.textContent = `${c.officialName || c.name} • ${c.continent} (${c.subregion || ''})`;
-
-        cfMarkBtn.className = `btn btn-cf-action ${isRead ? 'btn-danger-subtle' : 'btn-accent'}`;
-        cfMarkText.textContent = isRead ? 'Mark as Unread' : '✓ Mark as Explored';
-
-        cfHeroMetrics.innerHTML = `
-          <div class="cf-metric-badge">
-            <svg class="icon icon-sm"><use href="#icon-landmark"/></svg>
-            <span>Capital: <strong>${c.capital || 'N/A'}</strong></span>
-          </div>
-          <div class="cf-metric-badge">
-            <svg class="icon icon-sm"><use href="#icon-users"/></svg>
-            <span>Population: <strong>${(c.population2026 || 0).toLocaleString()}</strong></span>
-          </div>
-          <div class="cf-metric-badge">
-            <svg class="icon icon-sm"><use href="#icon-maximize"/></svg>
-            <span>Area: <strong>${(c.areaKm2 || 0).toLocaleString()} km²</strong></span>
-          </div>
-          <div class="cf-metric-badge">
-            <svg class="icon icon-sm"><use href="#icon-coins"/></svg>
-            <span>Currency: <strong>${c.currency || 'N/A'}</strong></span>
-          </div>
-        `;
-
-        cfScrubber.value = cfActiveIndex;
-        cfCounter.textContent = `${cfActiveIndex + 1} / ${cfCountries.length}`;
+        cfHeroName.textContent=c.name;
+        cfScrubber.setAttribute('aria-valuetext',c.name);
+        cfMarkText.textContent=readSet.has(c.id)?'Explored ✓':'Mark explored';
+        cfMarkBtn.setAttribute('aria-pressed',readSet.has(c.id));
+        cfHeroMetrics.innerHTML=[['Capital',c.capital],['Population',c.population2026.toLocaleString('en-US')],['Area',c.areaKm2.toLocaleString('en-US')+' km²']].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
+        cfScrubber.value=cfActiveIndex;
+        cfCounter.textContent=(cfActiveIndex+1)+' / '+cfCountries.length;
+        cfPrevBtn.disabled=cfNextBtn.disabled=cfCountries.length<2;
       }
-
-      function setCoverFlowIndex(newIndex) {
-        if (newIndex < 0) newIndex = 0;
-        if (newIndex >= cfCountries.length) newIndex = cfCountries.length - 1;
-        cfActiveIndex = newIndex;
+      function setCoverFlowIndex(index){
+        const n=cfCountries.length;
+        if(!n)return;
+        cfActiveIndex=(index%n+n)%n;
         updateCoverFlowTransforms();
         updateCoverFlowHero();
       }
@@ -2167,40 +2081,42 @@
         }
       });
 
-      // Drag / Swipe on Cover Flow Viewport
-      let startX = 0;
-      let isDragging = false;
-
-      cfViewport.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.cf-nav-arrow')) return;
-        isDragging = true;
-        startX = e.clientX;
-      });
-
-      window.addEventListener('mouseup', () => { isDragging = false; });
-
-      cfViewport.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const diffX = e.clientX - startX;
-        if (Math.abs(diffX) > 45) {
-          if (diffX < 0) setCoverFlowIndex(cfActiveIndex + 1);
-          else setCoverFlowIndex(cfActiveIndex - 1);
-          isDragging = false;
+      let drag, blockClick=false, lastWheel=0;
+      cfViewport.onpointerdown=e=>{
+        if(!e.isPrimary || e.button || e.target.closest('button'))return;
+        blockClick=false;
+        drag={x:e.clientX,id:e.pointerId};
+      };
+      cfViewport.onpointermove=e=>{
+        if(drag?.id!==e.pointerId)return;
+        const dx=e.clientX-drag.x;
+        if(Math.abs(dx)>9){
+          cfViewport.setPointerCapture(e.pointerId);
+          blockClick=true;
+          cfTrack.style.transform='translateX('+dx*.4+'px)';
         }
-      });
-
-      // Touch Events for Mobile
-      cfViewport.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-      }, { passive: true });
-
-      cfViewport.addEventListener('touchend', (e) => {
-        const diffX = e.changedTouches[0].clientX - startX;
-        if (Math.abs(diffX) > 40) {
-          if (diffX < 0) setCoverFlowIndex(cfActiveIndex + 1);
-          else setCoverFlowIndex(cfActiveIndex - 1);
+      };
+      cfViewport.onpointercancel=cfViewport.onpointerup=e=>{
+        if(drag?.id!==e.pointerId)return;
+        const dx=e.clientX-drag.x;
+        drag=null;
+        cfTrack.style.transform='';
+        if(e.type==='pointerup' && Math.abs(dx)>32){
+          blockClick=true;
+          setCoverFlowIndex(cfActiveIndex-Math.sign(dx));
         }
-      });
+      };
+      cfViewport.addEventListener('click',e=>{
+        if(blockClick && !e.target.closest('button')){e.stopPropagation();blockClick=false}
+      },true);
+      cfViewport.addEventListener('wheel',e=>{
+        const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+        if(e.ctrlKey || (!horizontal && document.documentElement.scrollHeight>innerHeight+10))return;
+        e.preventDefault();
+        if(performance.now()-lastWheel<180)return;
+        lastWheel=performance.now();
+        setCoverFlowIndex(cfActiveIndex+Math.sign(horizontal?e.deltaX:e.deltaY));
+      },{passive:false});
 
       // ==============================================================
       // GRID & TABLE RENDERERS
@@ -2210,7 +2126,7 @@
           <div class="atlas-grid">
             ${countries.map(c => {
               const isRead = readSet.has(c.id);
-              const flagSrc = c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
+              const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
               const popFormatted = (c.population2026 || 0).toLocaleString();
               const areaFormatted = (c.areaKm2 || 0).toLocaleString() + ' km²';
 
@@ -2226,7 +2142,7 @@
                     <div class="card-overlay-pills">
                       <span class="badge-status ${isRead ? 'read' : 'unread'}">
                         ${isRead ? `
-                          <svg class="icon icon-sm"><use href="#icon-check-circle"/></svg>
+                          <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-check-circle"/></svg>
                           <span>EXPLORED</span>
                         ` : `
                           <span class="dot-pulse"></span>
@@ -2246,19 +2162,19 @@
 
                     <div class="card-datapoints">
                       <div class="data-item">
-                        <span class="data-key"><svg class="icon icon-sm"><use href="#icon-landmark"/></svg> Capital</span>
+                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-landmark"/></svg> Capital</span>
                         <span class="data-val">${c.capital || 'N/A'}</span>
                       </div>
                       <div class="data-item">
-                        <span class="data-key"><svg class="icon icon-sm"><use href="#icon-users"/></svg> Population</span>
+                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-users"/></svg> Population</span>
                         <span class="data-val">${popFormatted}</span>
                       </div>
                       <div class="data-item">
-                        <span class="data-key"><svg class="icon icon-sm"><use href="#icon-maximize"/></svg> Surface</span>
+                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-maximize"/></svg> Surface</span>
                         <span class="data-val">${areaFormatted}</span>
                       </div>
                       <div class="data-item">
-                        <span class="data-key"><svg class="icon icon-sm"><use href="#icon-coins"/></svg> Currency</span>
+                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-coins"/></svg> Currency</span>
                         <span class="data-val">${c.currency || 'N/A'}</span>
                       </div>
                     </div>
@@ -2269,7 +2185,7 @@
                         data-action="toggle" 
                         data-id="${c.id}"
                       >
-                        <svg class="icon icon-sm"><use href="#icon-${isRead ? 'x' : 'check-circle'}"/></svg>
+                        <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-${isRead ? 'x' : 'check-circle'}"/></svg>
                         <span>${isRead ? 'Unmark' : 'Mark Explored'}</span>
                       </button>
                       <button 
@@ -2278,8 +2194,8 @@
                         data-id="${c.id}" 
                         title="Open deep dossier"
                       >
-                        <svg class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
-                        <span>Dossier</span>
+                        <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
+                        <span>Explore country</span>
                       </button>
                     </div>
                   </div>
@@ -2310,7 +2226,7 @@
               <tbody>
                 ${countries.map(c => {
                   const isRead = readSet.has(c.id);
-                  const flagSrc = c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
+                  const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
                   return `
                     <tr id="row-${c.id}">
                       <td>
@@ -2429,19 +2345,26 @@
         if (!c) return;
         activeDrawerCountry = c;
         activeDrawerTab = 'overview';
+        document.querySelectorAll('.dtab').forEach(t=>t.classList.toggle('active',t.dataset.dtab==='overview'));
+        pick('.drawer-tab-row').scrollLeft=0;
 
-        const flagSrc = c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
+        const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
         document.getElementById('drawerFlagImg').src = flagSrc;
         document.getElementById('drawerCountryName').textContent = `${c.name} (${c.iso3 || ''})`;
         document.getElementById('drawerOfficialName').textContent = `${c.officialName || c.name} • ${c.nativeName || ''}`;
 
         renderDrawerTabContent();
+        dossierDrawer.inert=false;
         dossierDrawer.classList.add('open');
+        pick('.app-viewport').inert=true;
+        drawerCloseBtn.focus();
         syncCountryHash(c.id);
       }
 
       function closeDossierDrawer() {
+        dossierDrawer.inert=true;
         dossierDrawer.classList.remove('open');
+        pick('.app-viewport').inert=false;
         syncCountryHash('');
       }
 
@@ -2475,8 +2398,8 @@
         if (!c) return;
         const isRead = readSet.has(c.id);
 
-        const flagSrc = c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
-        const mapSrc = c.mapImage || `https://commons.wikimedia.org/wiki/Special:FilePath/${c.iso3}_orthographic.svg`;
+        const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
+        const mapSrc = shapes[c.iso2] ? 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220"><path fill="#63bfae" d="${shapes[c.iso2]}"/></svg>`) : c.mapImage || `https://commons.wikimedia.org/wiki/Special:FilePath/${c.iso3}_orthographic.svg`;
         const landmarkSrc = c.landmarkImage || flagSrc;
 
         let content = '';
@@ -2489,8 +2412,8 @@
                 <div class="media-caption">Sovereign Flag</div>
               </div>
               <div class="media-card">
-                <img src="${mapSrc}" alt="Location of ${c.name}" onerror="this.parentElement.style.display='none'">
-                <div class="media-caption">Orthographic Map</div>
+                <img src="${mapSrc}" alt="Outline of ${c.name}" onerror="this.parentElement.style.display='none'">
+                <div class="media-caption">Country outline</div>
               </div>
               ${landmarkSrc && landmarkSrc !== flagSrc ? `
               <div class="media-card">
@@ -2502,14 +2425,14 @@
             <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-elevated); padding:0.85rem 1.25rem; border-radius:var(--radius); border:1px solid var(--border);">
               <div>Status: <strong style="color:${isRead ? 'var(--accent)' : 'var(--primary)'}">${isRead ? '✓ Explored' : 'Unread in Queue'}</strong></div>
               <button class="btn ${isRead ? 'btn-danger-subtle' : 'btn-accent'}" id="drawerActionBtn">
-                <svg class="icon icon-sm"><use href="#icon-${isRead ? 'x' : 'check-circle'}"/></svg>
+                <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-${isRead ? 'x' : 'check-circle'}"/></svg>
                 <span>${isRead ? 'Mark as Unread' : 'Mark as Explored'}</span>
               </button>
             </div>
 
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-shield"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-shield"/></svg>
                 <span>Core Sovereignty & Identity</span>
               </div>
               <table class="dossier-matrix">
@@ -2530,7 +2453,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-compass"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-compass"/></svg>
                 <span>Physical Geography & Terrain</span>
               </div>
               <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1rem;">${c.geography || ''}</p>
@@ -2552,7 +2475,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-scale"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-scale"/></svg>
                 <span>Governance & Geopolitics (2026)</span>
               </div>
               <table class="dossier-matrix">
@@ -2572,7 +2495,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-history"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-history"/></svg>
                 <span>Historical Epochs & Evolution</span>
               </div>
               <p style="font-size:0.88rem; line-height:1.65; margin-bottom:1rem;">${c.history || 'N/A'}</p>
@@ -2590,7 +2513,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-users"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-users"/></svg>
                 <span>Demographics & Social Fabric</span>
               </div>
               <table class="dossier-matrix">
@@ -2610,7 +2533,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-chart"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-chart"/></svg>
                 <span>Economy, Trade & Infrastructure</span>
               </div>
               <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1rem;">${c.economy || ''}</p>
@@ -2630,7 +2553,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-palette"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-palette"/></svg>
                 <span>Living Culture & Heritage</span>
               </div>
               <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1rem;">${c.culture || ''}</p>
@@ -2647,7 +2570,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-map-pin"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-map-pin"/></svg>
                 <span>State Emblems & Famous Landmarks</span>
               </div>
               <table class="dossier-matrix">
@@ -2663,7 +2586,7 @@
           content = `
             <div class="dossier-card">
               <div class="dossier-header-title">
-                <svg class="icon"><use href="#icon-link"/></svg>
+                <svg viewBox="0 0 24 24" class="icon"><use href="#icon-link"/></svg>
                 <span>Certified References & Data Citations</span>
               </div>
               <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">
@@ -2672,13 +2595,13 @@
               <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
                 ${(c.sources || ["CIA World Factbook", "United Nations", "World Bank", "IMF", "UNESCO"]).map(s => `
                   <span class="chip" style="font-size:0.75rem;">
-                    <svg class="icon icon-sm"><use href="#icon-link"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-link"/></svg>
                     <span>${s}</span>
                   </span>
                 `).join('')}
               </div>
               <a href="https://commons.wikimedia.org/wiki/Category:${c.name.replace(/\s+/g, '_')}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle" style="font-size:0.8rem;">
-                <svg class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
+                <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-arrow-up-right"/></svg>
                 <span>Explore ${c.name} on Wikimedia Commons</span>
               </a>
             </div>
@@ -2686,6 +2609,7 @@
         }
 
         drawerBody.innerHTML = content;
+        drawerBody.scrollTop=0;
 
         const actionBtn = document.getElementById('drawerActionBtn');
         if (actionBtn) {
@@ -2755,7 +2679,7 @@
         const toast = document.createElement('div');
         toast.className = 'toast-pill';
         toast.innerHTML = `
-          <svg class="icon icon-sm" style="color:var(--primary);"><use href="#icon-globe"/></svg>
+          <svg viewBox="0 0 24 24" class="icon icon-sm" style="color:var(--primary);"><use href="#icon-globe"/></svg>
           <span>${message}</span>
           ${showUndo && undoId ? `<button class="btn-undo-pill" id="toastUndoBtn">Undo</button>` : ''}
         `;
@@ -2860,9 +2784,12 @@
 
       // Keyboard Navigation (Arrow Keys for Cover Flow!)
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
+        if(menu.open || e.ctrlKey || e.metaKey || e.altKey)return;
+        if (e.key === 'Escape' && !dossierDrawer.inert) {
           closeDossierDrawer();
         }
+        if(dossierDrawer.classList.contains('open') || e.target.matches('select,input[type="range"]'))return;
+        if(e.target.closest('button,a') && [' ','Enter'].includes(e.key))return;
         if (e.key === '/' && document.activeElement !== searchInput) {
           e.preventDefault();
           searchInput.focus();
@@ -2872,7 +2799,12 @@
           triggerSurpriseDiscovery();
         }
         if (currentLayout === 'coverflow' && !dossierDrawer.classList.contains('open') && document.activeElement !== searchInput) {
-          if (e.key === 'ArrowLeft') {
+          if(['Home','End'].includes(e.key)){
+            e.preventDefault();
+            setCoverFlowIndex(e.key==='Home'?0:cfCountries.length-1);
+          } else if(e.key==='Enter' && cfCountries.length){
+            openDossierDrawer(cfCountries[cfActiveIndex].id);
+          } else if (e.key === 'ArrowLeft') {
             e.preventDefault();
             setCoverFlowIndex(cfActiveIndex - 1);
           } else if (e.key === 'ArrowRight') {
