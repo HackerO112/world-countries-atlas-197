@@ -1,6 +1,6 @@
 <img src=".github/readme-cover.svg" width="100%" alt="World Atlas — 197 countries in Cover Flow." />
 
-[**Explore the atlas ↗**](https://hackero112.github.io/world-countries-atlas-197/)　·　[Data checks](#guide-1)　·　[Quick start](#guide-2)　·　[Verify](#guide-3)
+[Visual tour](#tour)　·　[**Explore the atlas ↗**](https://hackero112.github.io/world-countries-atlas-197/)　·　[Data checks](#guide-1)　·　[Quick start](#guide-2)　·　[Verify](#guide-3)
 
 # World Countries Atlas 197
 
@@ -13,7 +13,23 @@ Swipe through the maps or search by capital. Open a country, tap its population 
 
 ---
 
-<img src="https://raw.githubusercontent.com/HackerO112/HackerO112/main/assets/studio/atlas.jpg" width="100%" alt="World Atlas carousel showing Japan" />
+<a name="tour"></a>
+
+## From a country card to a chapter
+
+<a href=".github/walkthrough.jpg"><img src=".github/walkthrough.jpg" width="100%" alt="The Japan card centred in the Cover Flow carousel." /></a>
+
+<sub>Browser captures of the atlas and country reader.</sub>
+
+1. Swipe or use the arrow keys to move between country cards.
+2. Search for `India` and select **Explore country**.
+3. Open the population card to jump to **Society**, or use the sidebar to browse other chapters.
+
+### Inside the reader
+
+<a href=".github/after.jpg"><img src=".github/after.jpg" width="100%" alt="The India overview groups its map, key figures and chapter navigation in one place." /></a>
+
+The India overview groups its map, key figures and chapter navigation in one place.
 
 <a name="guide-1"></a>
 
