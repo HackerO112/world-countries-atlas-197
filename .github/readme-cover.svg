@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="530" viewBox="0 0 1440 530" role="img" aria-labelledby="title">
+<title id="title">World Atlas — 197 countries in Cover Flow.</title>
+<defs>
+<clipPath id="edge"><rect width="1440" height="530" rx="38"/></clipPath>
+<radialGradient id="base" cx="76%" cy="50%" r="62%"><stop stop-color="#84ebd7" stop-opacity=".48"/><stop offset="1" stop-color="#f6f6fa" stop-opacity="0"/></radialGradient>
+<linearGradient id="silk" x2=".8" y2=".65"><stop stop-color="#369e9e"/><stop offset=".32" stop-color="#84ebd7"/><stop offset=".65" stop-color="#369e9e"/><stop offset="1" stop-color="#84ebd7"/></linearGradient>
+<linearGradient id="tile" x2=".35" y2="1"><stop stop-color="#131c35"/><stop offset="1" stop-color="#070a11"/></linearGradient>
+</defs>
+<g clip-path="url(#edge)">
+<rect width="1440" height="530" fill="#f6f6fa"/><rect width="1440" height="530" fill="url(#base)"/>
+<g stroke="url(#silk)" fill="none" stroke-width="2" opacity=".85">
+<ellipse cx="1170.0" cy="267.0" rx="274.0" ry="83.2" transform="rotate(399.0 1170.0 267.0)"/>
+<ellipse cx="1169.6" cy="272.7" rx="271.2" ry="79.6" transform="rotate(401.5 1169.6 272.7)"/>
+<ellipse cx="1168.6" cy="278.3" rx="268.0" ry="76.4" transform="rotate(404.1 1168.6 278.3)"/>
+<ellipse cx="1166.8" cy="283.8" rx="264.5" ry="73.3" transform="rotate(406.6 1166.8 283.8)"/>
+<ellipse cx="1164.4" cy="289.2" rx="260.7" ry="70.6" transform="rotate(409.1 1164.4 289.2)"/>
+<ellipse cx="1161.3" cy="294.4" rx="256.7" ry="68.2" transform="rotate(411.7 1161.3 294.4)"/>
+<ellipse cx="1157.6" cy="299.4" rx="252.4" ry="66.1" transform="rotate(414.2 1157.6 299.4)"/>
+<ellipse cx="1153.3" cy="304.2" rx="248.0" ry="64.3" transform="rotate(416.7 1153.3 304.2)"/>
+<ellipse cx="1148.4" cy="308.6" rx="243.4" ry="63.0" transform="rotate(419.3 1148.4 308.6)"/>
+<ellipse cx="1142.9" cy="312.8" rx="238.6" ry="61.9" transform="rotate(421.8 1142.9 312.8)"/>
+<ellipse cx="1137.0" cy="316.5" rx="233.8" ry="61.3" transform="rotate(424.4 1137.0 316.5)"/>
+<ellipse cx="1130.6" cy="319.9" rx="229.0" ry="61.0" transform="rotate(426.9 1130.6 319.9)"/>
+<ellipse cx="1123.8" cy="322.9" rx="224.1" ry="61.1" transform="rotate(429.4 1123.8 322.9)"/>
+<ellipse cx="1116.7" cy="325.4" rx="219.3" ry="61.6" transform="rotate(432.0 1116.7 325.4)"/>
+<ellipse cx="1109.3" cy="327.5" rx="214.5" ry="62.5" transform="rotate(434.5 1109.3 327.5)"/>
+<ellipse cx="1101.7" cy="329.1" rx="209.9" ry="63.7" transform="rotate(437.0 1101.7 329.1)"/>
+<ellipse cx="1093.9" cy="330.2" rx="205.3" ry="65.4" transform="rotate(439.6 1093.9 330.2)"/>
+<ellipse cx="1086.0" cy="330.9" rx="201.0" ry="67.3" transform="rotate(442.1 1086.0 330.9)"/>
+<ellipse cx="1078.0" cy="331.0" rx="196.9" ry="69.6" transform="rotate(444.6 1078.0 331.0)"/>
+<ellipse cx="1070.1" cy="330.6" rx="193.0" ry="72.2" transform="rotate(447.2 1070.1 330.6)"/>
+<ellipse cx="1062.2" cy="329.7" rx="189.4" ry="75.1" transform="rotate(449.7 1062.2 329.7)"/>
+<ellipse cx="1054.5" cy="328.4" rx="186.1" ry="78.3" transform="rotate(452.2 1054.5 328.4)"/>
+<ellipse cx="1046.9" cy="326.5" rx="183.1" ry="81.7" transform="rotate(454.8 1046.9 326.5)"/>
+<ellipse cx="1039.7" cy="324.2" rx="180.4" ry="85.4" transform="rotate(457.3 1039.7 324.2)"/>
+<ellipse cx="1032.7" cy="321.5" rx="178.2" ry="89.2" transform="rotate(459.8 1032.7 321.5)"/>
+<ellipse cx="1026.1" cy="318.3" rx="176.3" ry="93.2" transform="rotate(462.4 1026.1 318.3)"/>
+<ellipse cx="1020.0" cy="314.7" rx="174.9" ry="97.4" transform="rotate(464.9 1020.0 314.7)"/>
+<ellipse cx="1014.3" cy="310.7" rx="173.8" ry="101.6" transform="rotate(467.5 1014.3 310.7)"/>
+<ellipse cx="1009.1" cy="306.4" rx="173.2" ry="105.9" transform="rotate(470.0 1009.1 306.4)"/>
+<ellipse cx="1004.5" cy="301.8" rx="173.0" ry="110.2" transform="rotate(472.5 1004.5 301.8)"/>
+<ellipse cx="1000.5" cy="296.9" rx="173.2" ry="114.5" transform="rotate(475.1 1000.5 296.9)"/>
+<ellipse cx="997.0" cy="291.8" rx="173.9" ry="118.8" transform="rotate(477.6 997.0 291.8)"/>
+<ellipse cx="994.3" cy="286.5" rx="175.0" ry="123.1" transform="rotate(480.1 994.3 286.5)"/>
+<ellipse cx="992.2" cy="281.0" rx="176.5" ry="127.2" transform="rotate(482.7 992.2 281.0)"/>
+<ellipse cx="990.8" cy="275.5" rx="178.4" ry="131.2" transform="rotate(485.2 990.8 275.5)"/>
+<ellipse cx="990.1" cy="269.8" rx="180.7" ry="135.0" transform="rotate(487.7 990.1 269.8)"/>
+<ellipse cx="990.1" cy="264.2" rx="183.4" ry="138.6" transform="rotate(490.3 990.1 264.2)"/>
+<ellipse cx="990.8" cy="258.5" rx="186.4" ry="142.0" transform="rotate(492.8 990.8 258.5)"/>
+<ellipse cx="992.2" cy="253.0" rx="189.7" ry="145.2" transform="rotate(495.3 992.2 253.0)"/>
+<ellipse cx="994.3" cy="247.5" rx="193.4" ry="148.1" transform="rotate(497.9 994.3 247.5)"/>
+<ellipse cx="997.0" cy="242.2" rx="197.3" ry="150.6" transform="rotate(500.4 997.0 242.2)"/>
+<ellipse cx="1000.5" cy="237.1" rx="201.4" ry="152.9" transform="rotate(502.9 1000.5 237.1)"/>
+<ellipse cx="1004.5" cy="232.2" rx="205.8" ry="154.8" transform="rotate(505.5 1004.5 232.2)"/>
+<ellipse cx="1009.1" cy="227.6" rx="210.3" ry="156.4" transform="rotate(508.0 1009.1 227.6)"/>
+<ellipse cx="1014.3" cy="223.3" rx="215.0" ry="157.6" transform="rotate(510.5 1014.3 223.3)"/>
+<ellipse cx="1020.0" cy="219.3" rx="219.8" ry="158.4" transform="rotate(513.1 1020.0 219.3)"/>
+<ellipse cx="1026.1" cy="215.7" rx="224.6" ry="158.9" transform="rotate(515.6 1026.1 215.7)"/>
+<ellipse cx="1032.7" cy="212.5" rx="229.5" ry="159.0" transform="rotate(518.2 1032.7 212.5)"/>
+<ellipse cx="1039.7" cy="209.8" rx="234.3" ry="158.7" transform="rotate(520.7 1039.7 209.8)"/>
+<ellipse cx="1046.9" cy="207.5" rx="239.1" ry="158.0" transform="rotate(523.2 1046.9 207.5)"/>
+<ellipse cx="1054.5" cy="205.6" rx="243.8" ry="156.9" transform="rotate(525.8 1054.5 205.6)"/>
+<ellipse cx="1062.2" cy="204.3" rx="248.4" ry="155.5" transform="rotate(528.3 1062.2 204.3)"/>
+<ellipse cx="1070.1" cy="203.4" rx="252.9" ry="153.7" transform="rotate(530.8 1070.1 203.4)"/>
+<ellipse cx="1078.0" cy="203.0" rx="257.1" ry="151.6" transform="rotate(533.4 1078.0 203.0)"/>
+<ellipse cx="1086.0" cy="203.1" rx="261.1" ry="149.1" transform="rotate(535.9 1086.0 203.1)"/>
+<ellipse cx="1093.9" cy="203.8" rx="264.9" ry="146.4" transform="rotate(538.4 1093.9 203.8)"/>
+<ellipse cx="1101.7" cy="204.9" rx="268.3" ry="143.3" transform="rotate(541.0 1101.7 204.9)"/>
+<ellipse cx="1109.3" cy="206.5" rx="271.5" ry="140.0" transform="rotate(543.5 1109.3 206.5)"/>
+<ellipse cx="1116.7" cy="208.6" rx="274.3" ry="136.5" transform="rotate(546.0 1116.7 208.6)"/>
+<ellipse cx="1123.8" cy="211.1" rx="276.7" ry="132.7" transform="rotate(548.6 1123.8 211.1)"/>
+<ellipse cx="1130.6" cy="214.1" rx="278.8" ry="128.8" transform="rotate(551.1 1130.6 214.1)"/>
+<ellipse cx="1137.0" cy="217.5" rx="280.5" ry="124.7" transform="rotate(553.6 1137.0 217.5)"/>
+<ellipse cx="1142.9" cy="221.2" rx="281.7" ry="120.5" transform="rotate(556.2 1142.9 221.2)"/>
+<ellipse cx="1148.4" cy="225.4" rx="282.5" ry="116.3" transform="rotate(558.7 1148.4 225.4)"/>
+<ellipse cx="1153.3" cy="229.8" rx="283.0" ry="112.0" transform="rotate(561.3 1153.3 229.8)"/>
+<ellipse cx="1157.6" cy="234.6" rx="282.9" ry="107.6" transform="rotate(563.8 1157.6 234.6)"/>
+<ellipse cx="1161.3" cy="239.6" rx="282.5" ry="103.3" transform="rotate(566.3 1161.3 239.6)"/>
+<ellipse cx="1164.4" cy="244.8" rx="281.6" ry="99.0" transform="rotate(568.9 1164.4 244.8)"/>
+<ellipse cx="1166.8" cy="250.2" rx="280.3" ry="94.9" transform="rotate(571.4 1166.8 250.2)"/>
+<ellipse cx="1168.6" cy="255.7" rx="278.6" ry="90.8" transform="rotate(573.9 1168.6 255.7)"/>
+<ellipse cx="1169.6" cy="261.3" rx="276.5" ry="86.9" transform="rotate(576.5 1169.6 261.3)"/>
+<ellipse cx="1170.0" cy="267.0" rx="274.0" ry="83.2" transform="rotate(579.0 1170.0 267.0)"/>
+</g>
+<rect x="955" y="140" width="250" height="250" rx="65" fill="url(#tile)" stroke="url(#silk)" stroke-width="4"/>
+<path d="M50 8A42 42 0 1 0 50.1 8ZM50 8C23 24 23 76 50 92C77 76 77 24 50 8ZM8 50H92M16 27H84M16 73H84" transform="translate(997 182) scale(1.66)" stroke="#84ebd7" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<path d="M76 102L90 72M94 102L108 72" stroke="#369e9e" stroke-width="7" stroke-linecap="round"/>
+<text x="132" y="98" font-size="27" font-weight="bold" letter-spacing="4" fill="#344155">GEOGRAPHY / WEB</text>
+<text x="67" y="277" fill="#111827" font-size="106" font-weight="bold" letter-spacing="-4">World Atlas</text>
+<text x="74" y="353" fill="#344155" font-size="43" letter-spacing="-1">197 countries in Cover Flow.</text>
+<text x="76" y="464" fill="#344155" font-size="24" letter-spacing="3">HackerO112</text>
+</g></g></svg>
