@@ -9,9 +9,18 @@
 
 > 🚀 **Open the live atlas:** **https://hackero112.github.io/world-countries-atlas-197/**
 >
-> Covers **197 entities** (193 UN member states + Vatican City, Palestine, Taiwan and Kosovo) with geopolitical, economic, cultural, historical, environmental and demographic data. Current through **November 2026**.
+> Covers **197 entities** (193 UN member states + Vatican City, Palestine, Taiwan and Kosovo) with geopolitical, economic, cultural, historical, environmental and demographic data. Narrative profiles are historical snapshots. Dates and verification vary by field.
 
 ---
+
+## Data checks
+
+[Compare all 197 countries](docs/audit-2026-12-31.csv) against the UN July 2026 population projection. Differences include rounding and differences in methodology. This audit does not certify every field. The older static reference and regional generation inputs are archived, not current sources. Rebuilding from them would revert corrections.
+
+- The app selects the UTC year's **medium projection** from [UN DESA World Population Prospects 2024](https://population.un.org/wpp/), or the latest bundled year if unavailable. Values are projections, not live counts. Atlas ranks cover only these 197 entries. The series array contains population, people per km² of land, life expectancy at birth, median age and rank. The bundled file covers 2026–2030. WPP 2024 is pinned. A new UN revision requires reviewing its schema and switching the source.
+- The UN nominal GDP row uses [UN Statistics Division](https://data.un.org/Default.aspx) national accounts in millions of current US dollars with the actual reporting year. No matched series for Taiwan, Kosovo or Vatican City. Other estimates and narrative text are separate.
+- Leadership corrections for nine profiles have source links. Other political information, economic estimates, travel notes and free text need human review. A profile date does not certify those fields.
+- Run `python3 scripts/refresh.py` to rebuild `indicators.json` from public bulk files. The scheduled job targets the 1st and 15th each month, UTC. It uses a standard GitHub-hosted runner and repository write permission, without any user API key. A failed download, missing series or major revision leaves the previous file in place. Review failures under Actions. On Pages the app checks the public main-branch JSON file and falls back to its local snapshot.
 
 ## ✨ What you get
 
@@ -22,7 +31,7 @@
 - **Detailed dossiers** — open any country for identity, geography, government, history, society, economy, culture, symbols and sources.
 - **Random discovery** — jump to a random unread country with one click.
 - **Export and import** — back up or move your reading data as JSON.
-- **Zero-build web app** — serve the project directory on any static host. Keep `index.html`, `atlas.css`, `countries.json`, `flags.json` and `shapes.json` together.
+- **Zero-build web app** — serve the project directory on any static host. Keep `index.html`, `atlas.css`, `countries.json`, `indicators.json`, `flags.json` and `shapes.json` together.
 - **Open dataset** — `countries.json` contains structured data with **37+ fields** for every country.
 
 ## 🗂️ Repository structure

@@ -1185,6 +1185,8 @@
       .cf-card-banner { height: 130px; }
       .drawer-stage { max-width: 100%; }
     }
+    .dataNote{font-size:13px;line-height:1.55;color:var(--text-secondary);border-left:2px solid var(--primary);padding-left:12px;margin:12px 0 18px}
+    .drawer-scroll-body a:not(.btn){color:var(--primary);text-decoration:underline}
   </style>
   <link rel="stylesheet" href="atlas.css">
 </head>
@@ -1424,7 +1426,7 @@
           </div>
         </div>
         <div class="metric-value" id="statPopExplored">0.0B <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ ~8.13B</span></div>
-        <div class="metric-sub" id="statPopPct">0.0% of world population explored</div>
+        <div class="metric-sub" id="statPopPct">0.0% of atlas population explored</div>
       </div>
 
       <div class="metric-card" style="--metric-color: #818cf8;">
@@ -1640,7 +1642,7 @@
         </button>
         <button class="dtab" data-dtab="politics">
           <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-scale"/></svg>
-          <span>Politics (2026)</span>
+          <span>Politics</span>
         </button>
         <button class="dtab" data-dtab="history">
           <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-history"/></svg>
@@ -1783,12 +1785,47 @@
         updateFilterCounters();
       }
 
+      let indicators, projectionYear=2026;
+      async function indicatorFile(){
+        // A bot commit may not trigger Pages. Read the public static file, with a local fallback.
+        const files=['./indicators.json'];
+        if(location.hostname==='hackero112.github.io')files.unshift('https://raw.githubusercontent.com/HackerO112/world-countries-atlas-197/main/indicators.json');
+        for(const path of files){
+          try{
+            const res=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(3500)});
+            if(!res.ok)continue;
+            const data=await res.json();
+            if(Object.keys(data.series).length===197 && data.gdp)return data;
+          }catch{}
+        }
+      }
+      function applyIndicators(){
+        const year=new Date().getUTCFullYear();
+        if(indicators){
+          const available=Object.keys(indicators.series.IND||{}).map(Number).filter(y=>y<=year);
+          projectionYear=Math.max(2026,...available);
+          if(!allCountries.every(c=>indicators.series[c.iso3]?.[projectionYear]?.length===5)){
+            indicators=null;
+            projectionYear=2026;
+          }
+        }
+        for(const c of allCountries){
+          const values=indicators?.series[c.iso3][projectionYear];
+          c.population=c.population2026;
+          if(!values)continue;
+          const [pop,density,life,age,rank]=values;
+          Object.assign(c,{population:pop,populationDensity:density+' people per km² of land',lifeExpectancy:life+' years',medianAge:age+' years',populationRank:rank});
+        }
+      }
       // App Initialization
       async function initApp() {
         try {
+          const snapshot=indicatorFile();
           const res = await fetch('./countries.json');
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           [allCountries,flags,shapes] = await Promise.all([res.json(), ...['flags','shapes'].map(key=>fetch('./'+key+'.json').then(r=>r.json()).catch(()=>({})))]);
+          indicators=await snapshot;
+          applyIndicators();
           if(!searchQuery && selectedContinent==='all') cfActiveIndex = getVisibleCountries().findIndex(c=>c.iso2==='JP');
           loadReadState();
           updateGlobalMetrics();
@@ -1832,7 +1869,7 @@
         const continentStats = {};
 
         allCountries.forEach(c => {
-          const pop = c.population2026 || 0;
+          const pop = c.population || 0;
           const area = c.areaKm2 || 0;
           totalPop += pop;
           totalArea += area;
@@ -1851,7 +1888,7 @@
         const popTotalB = (totalPop / 1e9).toFixed(2);
         const popPct = totalPop > 0 ? ((readPop / totalPop) * 100).toFixed(1) : 0;
         statPopExplored.innerHTML = `${popB}B <span style="font-size:0.9rem; color:var(--text-muted); font-weight:500;">/ ~${popTotalB}B</span>`;
-        statPopPct.textContent = `${popPct}% of world population explored`;
+        statPopPct.textContent = `${popPct}% of atlas population explored`;
 
         const areaM = (readArea / 1e6).toFixed(1);
         const areaTotalM = (totalArea / 1e6).toFixed(1);
@@ -1918,8 +1955,8 @@
           }
           if (currentSort === 'name-asc') return a.name.localeCompare(b.name);
           if (currentSort === 'name-desc') return b.name.localeCompare(a.name);
-          if (currentSort === 'pop-desc') return (b.population2026 || 0) - (a.population2026 || 0);
-          if (currentSort === 'pop-asc') return (a.population2026 || 0) - (b.population2026 || 0);
+          if (currentSort === 'pop-desc') return (b.population || 0) - (a.population || 0);
+          if (currentSort === 'pop-asc') return (a.population || 0) - (b.population || 0);
           if (currentSort === 'area-desc') return (b.areaKm2 || 0) - (a.areaKm2 || 0);
           if (currentSort === 'area-asc') return (a.areaKm2 || 0) - (b.areaKm2 || 0);
           return 0;
@@ -2047,7 +2084,7 @@
         cfScrubber.setAttribute('aria-valuetext',c.name);
         cfMarkText.textContent=readSet.has(c.id)?'Explored ✓':'Mark explored';
         cfMarkBtn.setAttribute('aria-pressed',readSet.has(c.id));
-        cfHeroMetrics.innerHTML=[['Capital',c.capital],['Population',c.population2026.toLocaleString('en-US')],['Area',c.areaKm2.toLocaleString('en-US')+' km²']].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
+        cfHeroMetrics.innerHTML=[['Capital',c.capital],[`UN proj. · ${projectionYear}`,c.population.toLocaleString('en-US')],['Area',c.areaKm2.toLocaleString('en-US')+' km²']].map(([label,v])=>`<div>${label}<strong>${v}</strong></div>`).join('');
         cfScrubber.value=cfActiveIndex;
         cfCounter.textContent=(cfActiveIndex+1)+' / '+cfCountries.length;
         cfPrevBtn.disabled=cfNextBtn.disabled=cfCountries.length<2;
@@ -2129,7 +2166,7 @@
             ${countries.map(c => {
               const isRead = readSet.has(c.id);
               const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
-              const popFormatted = (c.population2026 || 0).toLocaleString();
+              const popFormatted = (c.population || 0).toLocaleString();
               const areaFormatted = (c.areaKm2 || 0).toLocaleString() + ' km²';
 
               return `
@@ -2168,7 +2205,7 @@
                         <span class="data-val">${c.capital || 'N/A'}</span>
                       </div>
                       <div class="data-item">
-                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-users"/></svg> Population</span>
+                        <span class="data-key"><svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-users"/></svg> UN proj. ${projectionYear}</span>
                         <span class="data-val">${popFormatted}</span>
                       </div>
                       <div class="data-item">
@@ -2219,7 +2256,7 @@
                   <th>Status</th>
                   <th>Region</th>
                   <th>Capital</th>
-                  <th>2026 Population</th>
+                  <th>${projectionYear} projection</th>
                   <th>Surface</th>
                   <th>Currency</th>
                   <th style="text-align:right;">Actions</th>
@@ -2245,7 +2282,7 @@
                       </td>
                       <td>${c.continent} • <span style="color:var(--text-muted);">${c.subregion || ''}</span></td>
                       <td>${c.capital || 'N/A'}</td>
-                      <td>${(c.population2026 || 0).toLocaleString()}</td>
+                      <td>${(c.population || 0).toLocaleString()}</td>
                       <td>${(c.areaKm2 || 0).toLocaleString()} km²</td>
                       <td style="font-size:0.75rem; color:var(--text-muted);">${c.currency || 'N/A'}</td>
                       <td style="text-align:right;">
@@ -2434,12 +2471,14 @@
         const c = activeDrawerCountry;
         if (!c) return;
         const isRead = readSet.has(c.id);
-
+        const gdp=indicators?.gdp[c.iso3];
+        const unNote=`UN WPP 2024 · ${projectionYear} medium projection · July population`;
+        const sourceLinks=(c.leadershipSources||[]).map((url,i)=>`<a href="${url}" target="_blank" rel="noopener">Official source ${i+1}</a>`).join(' · ');
         let content = '';
         if (activeDrawerTab === 'overview') {
           const stats=[
             ['Capital',c.capital,'overview'],
-            ['Population · 2026',c.population2026.toLocaleString('en-US'),'society'],
+            [`UN proj. · ${projectionYear}`,c.population.toLocaleString('en-US'),'society'],
             ['Area',c.areaKm2.toLocaleString('en-US')+' km²','geography'],
             ['Currency',c.currency,'economy']
           ];
@@ -2501,7 +2540,7 @@
             <div class="dossier-card">
               <div class="dossier-header-title">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#icon-scale"/></svg>
-                <span>Governance & Geopolitics (2026)</span>
+                <span>Government and politics</span>
               </div>
               <table class="dossier-matrix">
                 <tr><td class="spec-key">Government Type</td><td class="spec-val">${c.government || 'N/A'}</td></tr>
@@ -2509,8 +2548,8 @@
                 <tr><td class="spec-key">Head of Government</td><td class="spec-val">${c.headOfGovernment || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Legislative Branch</td><td class="spec-val">${c.legislature || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Constitution</td><td class="spec-val">${c.constitution || 'N/A'}</td></tr>
-                <tr><td class="spec-key">Recent Elections (2024–2026)</td><td class="spec-val">${c.latestElections || 'N/A'}</td></tr>
-                <tr><td class="spec-key">Current Political Situation</td><td class="spec-val" style="line-height:1.5;">${c.politicalSituation || 'N/A'}</td></tr>
+                <tr><td class="spec-key">Election notes</td><td class="spec-val">${c.latestElections || 'N/A'}</td></tr>
+                <tr><td class="spec-key">Political background</td><td class="spec-val" style="line-height:1.5;">${c.politicalSituation || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Defense Forces</td><td class="spec-val">${c.military || 'N/A'}</td></tr>
                 <tr><td class="spec-key">International Alliances</td><td class="spec-val">${Array.isArray(c.internationalOrgs) ? c.internationalOrgs.join(', ') : (c.internationalOrgs || 'N/A')}</td></tr>
               </table>
@@ -2542,11 +2581,12 @@
                 <span>Demographics & Social Fabric</span>
               </div>
               <table class="dossier-matrix">
-                <tr><td class="spec-key">2026 Population</td><td class="spec-val">${(c.population2026 || 0).toLocaleString()} (Rank: #${c.populationRank || 'N/A'})</td></tr>
+                <tr><td class="spec-key">${projectionYear} projection</td><td class="spec-val">${(c.population || 0).toLocaleString()} (Atlas rank #${c.populationRank || 'N/A'})</td></tr>
                 <tr><td class="spec-key">Official Languages</td><td class="spec-val">${Array.isArray(c.languages) ? c.languages.join(', ') : (c.languages || 'N/A')}</td></tr>
                 <tr><td class="spec-key">Ethnic Composition</td><td class="spec-val">${Array.isArray(c.ethnicGroups) ? c.ethnicGroups.join(', ') : (c.ethnicGroups || 'N/A')}</td></tr>
                 <tr><td class="spec-key">Religious Affiliations</td><td class="spec-val">${Array.isArray(c.religions) ? c.religions.join(', ') : (c.religions || 'N/A')}</td></tr>
                 <tr><td class="spec-key">Adult Literacy</td><td class="spec-val">${c.literacyRate || 'N/A'}</td></tr>
+                ${c.medianAge?`<tr><td class="spec-key">Median age</td><td class="spec-val">${c.medianAge}</td></tr>`:''}
                 <tr><td class="spec-key">Life Expectancy</td><td class="spec-val">${c.lifeExpectancy || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Human Development Index</td><td class="spec-val">${c.hdi || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Urbanization Rate</td><td class="spec-val">${c.urbanization || 'N/A'}</td></tr>
@@ -2563,7 +2603,8 @@
               </div>
               <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:1rem;">${c.economy || ''}</p>
               <table class="dossier-matrix">
-                <tr><td class="spec-key">GDP (Nominal)</td><td class="spec-val">${c.gdpNominal || 'N/A'}</td></tr>
+                <tr><td class="spec-key">UN nominal GDP</td><td class="spec-val">${gdp?'US$ '+gdp[1].toLocaleString('en-US')+' million ('+gdp[0]+')':'No matched record'}</td></tr>
+                <tr><td class="spec-key">Atlas GDP estimate (unverified)</td><td class="spec-val">${c.gdpNominal || 'N/A'}</td></tr>
                 <tr><td class="spec-key">GDP (PPP)</td><td class="spec-val">${c.gdpPpp || 'N/A'}</td></tr>
                 <tr><td class="spec-key">GDP Per Capita</td><td class="spec-val">${c.gdpPerCapita || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Currency</td><td class="spec-val">${c.currency || 'N/A'}</td></tr>
@@ -2619,7 +2660,10 @@
                 <span>Sources</span>
               </div>
               <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">
-                Dataset updated <strong>${c.lastUpdated || '2026-11-24'}</strong>
+                ${unNote}<br>
+                ${indicators?`Bulk files checked ${indicators.checked}<br><a href="${indicators.wpp}">UN population file</a> · <a href="${indicators.gdpSource}">UN GDP file</a>`:'Showing bundled 2026 projections.'}
+                <br>${sourceLinks}
+                <br>Original profile date · ${c.lastUpdated}. Text and other estimates may be outdated.
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
                 ${(c.sources || ["CIA World Factbook", "United Nations", "World Bank", "IMF", "UNESCO"]).map(s => `
@@ -2637,7 +2681,19 @@
           `;
         }
 
-        drawerBody.innerHTML = content;
+        const notes={
+          society:unNote+' · Density, age and life expectancy are projections too.',
+          geography:'Density uses UN projected population and land area. Total area includes water.',
+          politics:sourceLinks?'Leadership reference · '+c.leadershipChecked+' · '+sourceLinks:'Archived profile · Officeholders may have changed.',
+          economy:'UN GDP is a dated reference. Other estimates and commentary have not been rechecked.',
+          overview:unNote+' · See Sources for details.'
+        };
+        const notice=notes[activeDrawerTab];
+        drawerBody.innerHTML=content;
+        if(notice){
+          const anchor=drawerBody.querySelector('.quick,.dossier-header-title');
+          anchor.insertAdjacentHTML('afterend',`<aside class="dataNote">${notice}</aside>`);
+        }
         const matrix=drawerBody.querySelector('tbody');
         for(const key of extraFields[activeDrawerTab]||[]){
           if(!matrix || !c[key])continue;
