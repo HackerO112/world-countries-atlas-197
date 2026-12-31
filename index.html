@@ -1629,7 +1629,7 @@
       </div>
 
       <!-- Category Tabs -->
-      <div class="drawer-tab-row" role="tablist">
+      <div class="drawer-tab-row" role="group" aria-label="Country chapters">
         <button class="dtab active" data-dtab="overview">
           <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-shield"/></svg>
           <span>Overview</span>
@@ -2037,10 +2037,10 @@
           const offset = Math.sign(d)*((radius===2?81:87)+(a-1)*47);
           card.style.transform = `translateX(${offset}%) perspective(900px) rotateY(${-Math.sign(d)*42}deg) scale(${a?0.92-a*.065:1})`;
           card.style.zIndex = 10-a;
-          card.style.filter = 'brightness('+Math.max(.32,1-a*.19)+')';
+          card.style.setProperty('--shade',Math.min(.68,a*.19));
         }
       }
-      window.addEventListener('resize',()=>{if(currentLayout==='coverflow' && cfCountries.length) updateCoverFlowTransforms()});
+      matchMedia('(max-width:650px)').addEventListener('change',()=>{if(currentLayout==='coverflow' && cfCountries.length) updateCoverFlowTransforms()});
       function updateCoverFlowHero(){
         const c = cfCountries[cfActiveIndex];
         cfHeroName.textContent=c.name;
@@ -2081,7 +2081,7 @@
         }
       });
 
-      let drag, blockClick=false, lastWheel=0;
+      let dragFrame, drag, blockClick=false, lastWheel=0;
       cfViewport.onpointerdown=e=>{
         if(!e.isPrimary || e.button || e.target.closest('button'))return;
         blockClick=false;
@@ -2093,13 +2093,15 @@
         if(Math.abs(dx)>9){
           cfViewport.setPointerCapture(e.pointerId);
           blockClick=true;
-          cfTrack.style.transform='translateX('+dx*.4+'px)';
+          cancelAnimationFrame(dragFrame);
+          dragFrame=requestAnimationFrame(()=>{cfTrack.style.transform='translate3d('+dx*.4+'px,0,0)'});
         }
       };
       cfViewport.onpointercancel=cfViewport.onpointerup=e=>{
         if(drag?.id!==e.pointerId)return;
         const dx=e.clientX-drag.x;
         drag=null;
+        cancelAnimationFrame(dragFrame);
         cfTrack.style.transform='';
         if(e.type==='pointerup' && Math.abs(dx)>32){
           blockClick=true;
@@ -2326,32 +2328,61 @@
 
       function syncCountryHash(id) {
         try {
-          history.replaceState(null, '', id ? `#country=${encodeURIComponent(id)}` : `${location.pathname}${location.search}`);
+          if(id && !location.hash.startsWith('#country=')){
+            history.pushState({atlas:true},'', '#country='+encodeURIComponent(id));
+            return;
+          }
+          history.replaceState(history.state, '', id ? `#country=${encodeURIComponent(id)}` : `${location.pathname}${location.search}`);
         } catch (e) { /* file:// in some browsers */ }
       }
 
       function openCountryFromHash() {
         const match = /^#country=([\w-]+)$/.exec(location.hash || '');
-        if (!match) return;
+        if (!match) {if(!dossierDrawer.inert) closeDossierDrawer(true);return;}
         const id = decodeURIComponent(match[1]);
         if (allCountries.some(c => c.id === id)) openDossierDrawer(id);
       }
 
       window.addEventListener('hashchange', openCountryFromHash);
 
+      let returnFocus;
+      const tabs = [...document.querySelectorAll('.dtab')];
+      const positions = new Map();
+      const extraFields = {
+        overview:['majorCities','callingCode'],
+        geography:['majorMountains','environmentalIssues','naturalResources'],
+        politics:['foreignRelations','mainPoliticalParties','adminDivisions'],
+        society:['education','healthcare','internetUsage','nationalIdentity'],
+        economy:['agriculture','energy','transport','airports','ports','employment','tourism'],
+        culture:['art','architecture','cinema','literature','crafts','clothing','famousPeople','unescoIntangible']
+      };
+      function fieldText(value){
+        if(Array.isArray(value))return value.map(fieldText).join(' · ');
+        if(value && typeof value==='object')return Object.entries(value).map(([k,v])=>k+' — '+fieldText(v)).join(' · ');
+        return value??'';
+      }
+      function syncTabs(){
+        tabs.forEach(tab=>{
+          const active=tab.dataset.dtab===activeDrawerTab;
+          tab.classList.toggle('active',active);
+          tab.setAttribute('aria-pressed',active);
+        });
+      }
       // Drawer Open & Content
       function openDossierDrawer(id) {
         const c = allCountries.find(x => x.id === id);
         if (!c) return;
+        if(dossierDrawer.inert) returnFocus=document.activeElement;
+        positions.clear();
         activeDrawerCountry = c;
         activeDrawerTab = 'overview';
-        document.querySelectorAll('.dtab').forEach(t=>t.classList.toggle('active',t.dataset.dtab==='overview'));
+        syncTabs();
         pick('.drawer-tab-row').scrollLeft=0;
 
         const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
         document.getElementById('drawerFlagImg').src = flagSrc;
-        document.getElementById('drawerCountryName').textContent = `${c.name} (${c.iso3 || ''})`;
-        document.getElementById('drawerOfficialName').textContent = `${c.officialName || c.name} • ${c.nativeName || ''}`;
+        document.getElementById('drawerCountryName').textContent = c.name;
+        document.getElementById('drawerOfficialName').textContent = `${c.subregion || c.continent}   /   ${c.iso3}`;
 
         renderDrawerTabContent();
         dossierDrawer.inert=false;
@@ -2361,11 +2392,16 @@
         syncCountryHash(c.id);
       }
 
-      function closeDossierDrawer() {
+      function closeDossierDrawer(fromHash=false) {
+        if(dossierDrawer.inert)return;
+        if(fromHash!==true){
+          if(history.state?.atlas)history.back();
+          else syncCountryHash('');
+        }
         dossierDrawer.inert=true;
         dossierDrawer.classList.remove('open');
         pick('.app-viewport').inert=false;
-        syncCountryHash('');
+        if(returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
       }
 
       drawerCloseBtn.addEventListener('click', closeDossierDrawer);
@@ -2386,9 +2422,10 @@
 
       document.querySelectorAll('.dtab').forEach(tab => {
         tab.addEventListener('click', () => {
-          document.querySelectorAll('.dtab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
+          positions.set(activeDrawerTab,drawerBody.scrollTop);
           activeDrawerTab = tab.dataset.dtab;
+          syncTabs();
+          tab.scrollIntoView({block:'nearest',inline:'nearest'});
           renderDrawerTabContent();
         });
       });
@@ -2398,42 +2435,30 @@
         if (!c) return;
         const isRead = readSet.has(c.id);
 
-        const flagSrc = flags[c.iso2] || c.flagImage || `https://flagcdn.com/w320/${c.iso2.toLowerCase()}.png`;
-        const mapSrc = shapes[c.iso2] ? 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220"><path fill="#63bfae" d="${shapes[c.iso2]}"/></svg>`) : c.mapImage || `https://commons.wikimedia.org/wiki/Special:FilePath/${c.iso3}_orthographic.svg`;
-        const landmarkSrc = c.landmarkImage || flagSrc;
-
         let content = '';
-
         if (activeDrawerTab === 'overview') {
+          const stats=[
+            ['Capital',c.capital,'overview'],
+            ['Population · 2026',c.population2026.toLocaleString('en-US'),'society'],
+            ['Area',c.areaKm2.toLocaleString('en-US')+' km²','geography'],
+            ['Currency',c.currency,'economy']
+          ];
           content = `
-            <div class="dossier-media-row">
-              <div class="media-card">
-                <img src="${flagSrc}" alt="Flag of ${c.name}">
-                <div class="media-caption">Sovereign Flag</div>
+            <section class="portrait">
+              <div><small>${c.continent} &nbsp; / &nbsp; ${c.iso2}</small>
+                <h2>${c.officialName || c.name}</h2>
+                <button id="drawerActionBtn" aria-pressed="${isRead}">${isRead?'✓ Explored':'+ Mark explored'}</button>
               </div>
-              <div class="media-card">
-                <img src="${mapSrc}" alt="Outline of ${c.name}" onerror="this.parentElement.style.display='none'">
-                <div class="media-caption">Country outline</div>
-              </div>
-              ${landmarkSrc && landmarkSrc !== flagSrc ? `
-              <div class="media-card">
-                <img src="${landmarkSrc}" alt="Landmark of ${c.name}" onerror="this.parentElement.style.display='none'">
-                <div class="media-caption">Iconic Landmark</div>
-              </div>` : ''}
+              <svg viewBox="0 0 280 220" aria-label="Outline of ${c.name}" role="img"><path d="${shapes[c.iso2]||''}"/></svg>
+            </section>
+            <div class="quick">
+              ${stats.map(([label,value,key])=>`<button data-topic="${key}"><span>${label}</span><strong>${value||'—'}</strong></button>`).join('')}
             </div>
-
-            <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-elevated); padding:0.85rem 1.25rem; border-radius:var(--radius); border:1px solid var(--border);">
-              <div>Status: <strong style="color:${isRead ? 'var(--accent)' : 'var(--primary)'}">${isRead ? '✓ Explored' : 'Unread in Queue'}</strong></div>
-              <button class="btn ${isRead ? 'btn-danger-subtle' : 'btn-accent'}" id="drawerActionBtn">
-                <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-${isRead ? 'x' : 'check-circle'}"/></svg>
-                <span>${isRead ? 'Mark as Unread' : 'Mark as Explored'}</span>
-              </button>
-            </div>
-
+            <p class="intro">${c.shortSummary||''}</p>
             <div class="dossier-card">
               <div class="dossier-header-title">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#icon-shield"/></svg>
-                <span>Core Sovereignty & Identity</span>
+                <span>National identity</span>
               </div>
               <table class="dossier-matrix">
                 <tr><td class="spec-key">Official Title</td><td class="spec-val">${c.officialName || 'N/A'}</td></tr>
@@ -2441,7 +2466,7 @@
                 <tr><td class="spec-key">Geopolitical Status</td><td class="spec-val">${c.status || 'UN Member State'}</td></tr>
                 <tr><td class="spec-key">Demonym</td><td class="spec-val">${c.demonym || 'N/A'}</td></tr>
                 <tr><td class="spec-key">ISO Codes</td><td class="spec-val"><code>${c.iso2}</code> / <code>${c.iso3}</code> (Numeric: <code>${c.isoNumeric}</code>)</td></tr>
-                <tr><td class="spec-key">Capital City</td><td class="spec-val">${c.capital || 'N/A'}</td></tr>
+                <tr id="capitalRow"><td class="spec-key">Capital City</td><td class="spec-val">${c.capital || 'N/A'}</td></tr>
                 <tr><td class="spec-key">Largest Metropolis</td><td class="spec-val">${c.largestCity || c.capital || 'N/A'}</td></tr>
                 <tr><td class="spec-key">National Day</td><td class="spec-val">${c.nationalDay || 'N/A'}</td></tr>
                 <tr><td class="spec-key">National Anthem</td><td class="spec-val"><em>${c.nationalAnthem || 'N/A'}</em></td></tr>
@@ -2496,7 +2521,7 @@
             <div class="dossier-card">
               <div class="dossier-header-title">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#icon-history"/></svg>
-                <span>Historical Epochs & Evolution</span>
+                <span>History</span>
               </div>
               <p style="font-size:0.88rem; line-height:1.65; margin-bottom:1rem;">${c.history || 'N/A'}</p>
               ${c.recentEvents2020_2026 ? `
@@ -2571,7 +2596,11 @@
             <div class="dossier-card">
               <div class="dossier-header-title">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#icon-map-pin"/></svg>
-                <span>State Emblems & Famous Landmarks</span>
+                <span>National symbols and landmarks</span>
+              </div>
+              <div class="symbolGallery">
+                <img src="${flags[c.iso2]||c.flagImage}" alt="Flag of ${c.name}">
+                ${c.landmarkImage && c.landmarkImage!==c.flagImage && !c.landmarkImage.includes('flagcdn.com') ? `<img loading="lazy" src="${c.landmarkImage}" alt="Landmark in ${c.name}" onerror="this.remove()">` : ''}
               </div>
               <table class="dossier-matrix">
                 <tr><td class="spec-key">Prominent Landmarks</td><td class="spec-val">${Array.isArray(c.landmarks) ? c.landmarks.join(', ') : (c.landmarks || 'N/A')}</td></tr>
@@ -2587,14 +2616,14 @@
             <div class="dossier-card">
               <div class="dossier-header-title">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#icon-link"/></svg>
-                <span>Certified References & Data Citations</span>
+                <span>Sources</span>
               </div>
               <div style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1rem;">
-                Dataset verified and certified through: <strong>${c.lastUpdated || '2026-11-24'}</strong>
+                Dataset updated <strong>${c.lastUpdated || '2026-11-24'}</strong>
               </div>
               <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem;">
                 ${(c.sources || ["CIA World Factbook", "United Nations", "World Bank", "IMF", "UNESCO"]).map(s => `
-                  <span class="chip" style="font-size:0.75rem;">
+                  <span class="citation">
                     <svg viewBox="0 0 24 24" class="icon icon-sm"><use href="#icon-link"/></svg>
                     <span>${s}</span>
                   </span>
@@ -2609,18 +2638,39 @@
         }
 
         drawerBody.innerHTML = content;
-        drawerBody.scrollTop=0;
-
-        const actionBtn = document.getElementById('drawerActionBtn');
-        if (actionBtn) {
-          actionBtn.addEventListener('click', () => {
-            toggleCountryExplored(c.id);
-            renderDrawerTabContent();
-          });
+        const matrix=drawerBody.querySelector('tbody');
+        for(const key of extraFields[activeDrawerTab]||[]){
+          if(!matrix || !c[key])continue;
+          const row=matrix.insertRow();
+          const label=row.insertCell(),value=row.insertCell();
+          label.className='spec-key';
+          value.className='spec-val';
+          label.textContent=key.replace(/[A-Z]/g,l=>' '+l.toLowerCase()).replace(/^./,l=>l.toUpperCase()).replace('Unesco','UNESCO');
+          value.textContent=fieldText(c[key]);
         }
+        const next=tabs[tabs.findIndex(t=>t.dataset.dtab===activeDrawerTab)+1];
+        if(next)drawerBody.insertAdjacentHTML('beforeend',`<button class="nextTopic" data-topic="${next.dataset.dtab}">Continue to ${next.textContent.trim()} →</button>`);
+        drawerBody.querySelectorAll('[data-topic]').forEach(button=>button.onclick=()=>{
+          if(button.dataset.topic==='overview'){
+            const capital=drawerBody.querySelector('#capitalRow');
+            capital.scrollIntoView({block:'center'});
+            capital.tabIndex=-1;
+            capital.focus({preventScroll:true});
+            return;
+          }
+          const target=tabs.find(t=>t.dataset.dtab===button.dataset.topic);
+          target.click();
+          target.focus({preventScroll:true});
+        });
+        drawerBody.scrollTop=positions.get(activeDrawerTab)||0;
+        const actionBtn=document.getElementById('drawerActionBtn');
+        if(actionBtn)actionBtn.onclick=()=>{
+          toggleCountryExplored(c.id);
+          actionBtn.setAttribute('aria-pressed',String(readSet.has(c.id)));
+          actionBtn.textContent=readSet.has(c.id)?'✓ Explored':'+ Mark explored';
+        };
       }
 
-      // Confetti Effect
       function triggerConfetti() {
         const ctx = confettiCanvas.getContext('2d');
         confettiCanvas.width = window.innerWidth;
