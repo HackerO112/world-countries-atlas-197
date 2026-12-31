@@ -1,19 +1,25 @@
-# 🌍 The World Countries Atlas 197
+<img src=".github/readme-cover.svg" width="100%" alt="World Atlas — 197 countries in Cover Flow." />
 
-**A free, interactive country encyclopedia and world atlas for all 197 sovereign states — with 3D Cover Flow navigation, flags, maps, search, read tracking and an open JSON dataset.**
+[**Explore the atlas ↗**](https://hackero112.github.io/world-countries-atlas-197/)　·　[Data checks](#guide-1)　·　[Quick start](#guide-2)　·　[Verify](#guide-3)
 
-[![Live App](https://img.shields.io/badge/Live%20App-GitHub%20Pages-brightgreen.svg?style=for-the-badge&logo=github)](https://hackero112.github.io/world-countries-atlas-197/)
-[![Countries](https://img.shields.io/badge/Entities-197%20Sovereign%20States-blue.svg?style=for-the-badge)](docs/COUNTRY_REFERENCE.md)
-[![Data Fields](https://img.shields.io/badge/Data-37%2B%20Fields-teal.svg?style=for-the-badge)](countries.json)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg?style=for-the-badge)](docs/COUNTRY_REFERENCE.md#-sources-methodology--license)
+# World Countries Atlas 197
 
-> 🚀 **Open the live atlas:** **https://hackero112.github.io/world-countries-atlas-197/**
->
-> Covers **197 entities** (193 UN member states + Vatican City, Palestine, Taiwan and Kosovo) with geopolitical, economic, cultural, historical, environmental and demographic data. Narrative profiles are historical snapshots. Dates and verification vary by field.
+Swipe through the maps or search by capital. Open a country, tap its population and explore the society chapter. The data notes distinguish UN projections from historical profile text.
+
+> **Check a figure**  
+> The [country audit](docs/audit-2026-12-31.csv) compares the earlier population figures with the UN mid-year projection. Other profile fields have separate sources and dates.
+
+<sub>I built this project with substantial help from AI tools, from early design through code and revisions.</sub>
 
 ---
 
+<img src="https://raw.githubusercontent.com/HackerO112/HackerO112/main/assets/studio/atlas.jpg" width="100%" alt="World Atlas carousel showing Japan" />
+
+<a name="guide-1"></a>
+
 ## Data checks
+
+The atlas covers 193 UN members plus Vatican City, Palestine, Taiwan and Kosovo. Narrative content is a historical snapshot. Verification varies by field.
 
 [Compare all 197 countries](docs/audit-2026-12-31.csv) against the UN July 2026 population projection. Differences include rounding and differences in methodology. This audit does not certify every field. The older static reference and regional generation inputs are archived, not current sources. Rebuilding from them would revert corrections.
 
@@ -44,6 +50,8 @@
 | [`data/`](data/) | Regional JSON source files |
 | [`scripts/`](scripts/) | Build and verification scripts |
 | [`README.md`](README.md) | This SEO-friendly project overview |
+
+<a name="guide-2"></a>
 
 ## 🚀 Quick start
 
@@ -94,6 +102,8 @@ World atlas, country encyclopedia, 197 countries, sovereign states, flags, capit
 - **National statistical offices** — censuses, holidays and constitutions.
 
 The dataset uses neutral nomenclature and lists the 197 canonical entities. See the [full reference and methodology](docs/COUNTRY_REFERENCE.md#-sources-methodology--license) for details.
+
+<a name="guide-3"></a>
 
 ## ✅ Verify
 
